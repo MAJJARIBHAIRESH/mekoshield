@@ -1,4 +1,4 @@
-"""Zero-dependency interactive MekoShield SOC and Decision Trace Explorer."""
+﻿"""Zero-dependency interactive MekoShield SOC and Decision Trace Explorer."""
 
 from __future__ import annotations
 
