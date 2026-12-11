@@ -107,14 +107,8 @@ function renderDashboard(data) {
   const wm = data.with_meko, wo = data.without_meko, cmp = data.comparison;
   const rows = wm.campaign_results.map(function(c, i) {
     const b = wo.campaign_results[i];
-    let mCol = '<span class="pill bad">' + c.action_taken + '</span>';
-    if (c.caught_before_takeover) {
-      mCol = '<span class="pill good">Caught @ Step ' + c.detected_step + ' (-' + c.steps_early + ' steps)</span>';
-    }
-    let bCol = '<span class="pill bad">Missed / Late</span>';
-    if (b && b.caught_before_takeover) {
-      bCol = '<span class="pill warn">Step ' + b.detected_step + '</span>';
-    }
+    const mCol = c.caught_before_takeover ? '<span class="pill good">Caught @ Step ' + c.detected_step + ' (-' + c.steps_early + ' steps)</span>' : '<span class="pill bad">' + c.action_taken + '</span>';
+    const bCol = (b && b.caught_before_takeover) ? '<span class="pill warn">Step ' + b.detected_step + '</span>' : '<span class="pill bad">Missed / Late</span>';
     return '<tr><td><strong>' + c.campaign_id + '</strong></td><td>' + c.account_id + '</td><td>' + c.attack_pattern + '</td><td>Step ' + c.start_step + ' &rarr; ' + c.terminal_step + '</td><td>' + mCol + '</td><td>' + bCol + '</td></tr>';
   }).join("");
 
@@ -122,7 +116,7 @@ function renderDashboard(data) {
     return '<div style="margin-bottom:16px;">' +
       '<div><strong>' + t.trace_id + '</strong> &middot; Account <code>' + t.account_id + '</code> &middot; Step ' + t.step + ' &middot; <span class="pill good">' + t.action + '</span> (score=' + t.combined_risk_score + ')</div>' +
       '<div class="copilot-box"><strong style="font-size:11px;text-transform:uppercase;color:var(--accent);">Analyst Copilot Summary:</strong> ' + copilot(t) + '</div>' +
-      '<div class="trace-box">' + (t.reasoning_steps || []).join("\\n") + '</div>' +
+      '<div class="trace-box">' + (t.reasoning_steps || []).join("\n") + '</div>' +
     '</div>';
   }).join("");
 
