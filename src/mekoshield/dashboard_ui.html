@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MekoShield - Collective Memory ATO Defense</title>
+<style>
+  :root {
+    --bg: #0b1020; --card: #121933; --border: #253059;
+    --text: #e6ecff; --muted: #93a3c8; --accent: #38bdf8;
+    --good: #22c55e; --warn: #f59e0b; --bad: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); }
+  header { padding: 20px 28px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  h1 { margin: 0; font-size: 20px; }
+  .badge { background: rgba(56,189,248,0.15); color: var(--accent); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px; display: grid; gap: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .kpi-label { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+  .kpi-val { font-size: 28px; font-weight: 700; margin-top: 6px; }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+  .pill { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; display: inline-block; }
+  .pill.good { background: rgba(34,197,94,0.18); color: var(--good); }
+  .pill.bad { background: rgba(239,68,68,0.18); color: var(--bad); }
+  .pill.warn { background: rgba(245,158,11,0.18); color: var(--warn); }
+  .trace-box { background: #0d1328; border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-top: 8px; font-family: monospace; font-size: 12px; white-space: pre-wrap; }
+  .copilot-box { background: rgba(56,189,248,0.08); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 12px; margin-top: 8px; font-size: 13px; line-height: 1.45; }
+  select, button { background: #0d1328; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 13px; cursor: pointer; }
+  button.primary { background: var(--accent); color: #06101f; border-color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .sim-event { background: #0d1328; border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>MekoShield - Collective Memory ATO Defense</h1>
+    <div style="color:var(--muted);font-size:13px;margin-top:4px;">Multi-Agent Fraud &amp; Account Takeover Detection on Meko Context Engine</div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <span class="badge" style="background:rgba(34,197,94,0.16);color:var(--good);">Datapack: mekoshield-ato-defense</span>
+    <span class="badge">ContextCon: Remember Everything</span>
+  </div>
+</header>
+<main id="app">Loading benchmark telemetry...</main>
+<script>
+const SCENARIOS = {
+  cs: {
+    steps: [
+      { step: 1, ev: "LOGIN_ATTEMPT from RU/Novosibirsk (home=US)", ag: "IdentityAgent", sc: 0.54, act: "ALLOW (Watchlist)", op: "memory_add(signal='foreign_geo_login', risk=0.54)", vd: "Sub-threshold anomaly logged to Meko Collective Memory without causing a false-positive block." },
+      { step: 2, ev: "SESSION_START on HeadlessChrome/129.0 (dev_rogue_99)", ag: "DeviceAgent + Orchestrator", sc: 0.94, act: "BLOCK_AND_CONTAIN", op: "context_search() -> Linked IdentityAgent signal (0.54) + Device risk (0.86) -> memory_promote(Shared Knowledge)", vd: "CONTAINED BEFORE DRAIN: DeviceAgent retrieved IdentityAgent's prior foreign-login memory from Meko, fusing two medium signals into a 0.94 high-confidence block." },
+      { step: 3, ev: "WIRE_TRANSFER_REQUEST $9,850.00 external drain", ag: "TransactionAgent", sc: 0.99, act: "PREVENTED (Already Contained)", op: "trace_record(decision='BLOCK_AND_CONTAIN', loss_prevented='$9,850')", vd: "Financial drain neutralized before execution because Meko Collective Memory stopped the campaign at Step 2." }
+    ]
+  },
+  sim: {
+    steps: [
+      { step: 1, ev: "CARRIER_IMSI_CHANGE + SMS_MFA_DELIVERY_FAILURE", ag: "IdentityAgent", sc: 0.58, act: "CHALLENGE", op: "memory_add(signal='sim_swap_indicator', risk=0.58)", vd: "IdentityAgent detected carrier drift and persisted a risk signal into Meko Memory." },
+      { step: 2, ev: "PASSWORD_AND_MFA_RESET from mobile emulator (dev_emu_07)", ag: "DeviceAgent + Orchestrator", sc: 0.96, act: "BLOCK_AND_CONTAIN", op: "context_search() -> Linked SIM swap memory + emulator -> trace_record()", vd: "CONTAINED BEFORE DRAIN: CollectiveOrchestrator correlated the emulator reset with SIM-swap memory, blocking takeover 18 steps early." }
+    ]
+  },
+  benign: {
+    steps: [
+      { step: 1, ev: "LOGIN_ATTEMPT from UK/London on known personal iPhone", ag: "IdentityAgent + DeviceAgent", sc: 0.12, act: "ALLOW", op: "context_search() -> Trusted device verified; 0 risk memories written", vd: "Known device outweighed travel geo-change. Meko Memory was NOT polluted with benign telemetry (0% false positives)." },
+      { step: 2, ev: "CARD_PURCHASE $64.20 at Heathrow Airport", ag: "TransactionAgent", sc: 0.05, act: "ALLOW", op: "trace_record(decision='ALLOW', risk=0.05)", vd: "Seamless customer experience preserved with zero friction." }
+    ]
+  }
+};
+
+let simIdx = 0;
+
+function renderSim() {
+  const key = document.getElementById("sim-sel").value;
+  const st = SCENARIOS[key].steps;
+  const box = document.getElementById("sim-out");
+  const btn = document.getElementById("sim-btn");
+  const vis = st.slice(0, simIdx);
+  if (!vis.length) {
+    box.innerHTML = "<div style='color:var(--muted);font-size:13px;'>Click <strong>Step Through Event</strong> to stream live telemetry through Identity, Device, and Transaction agents backed by Meko Collective Memory.</div>";
+  } else {
+    box.innerHTML = vis.map(function(s) {
+      const cls = (s.act.includes("BLOCK") || s.act.includes("PREVENTED")) ? "bad" : (s.act.includes("CHALLENGE") ? "warn" : "good");
+      return '<div class="sim-event">' +
+        '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">' +
+          '<div><strong>Step ' + s.step + ':</strong> <code>' + s.ev + '</code></div>' +
+          '<div><span class="badge" style="margin-right:6px;">' + s.ag + '</span><span class="pill ' + cls + '">' + s.act + ' (risk=' + s.sc + ')</span></div>' +
+        '</div>' +
+        '<div style="font-size:12px;color:var(--accent);font-family:monospace;margin-top:6px;">Meko Op: ' + s.op + '</div>' +
+        '<div class="copilot-box"><strong style="font-size:11px;text-transform:uppercase;color:var(--accent);">Analyst Copilot Verdict:</strong> ' + s.vd + '</div>' +
+      '</div>';
+    }).join("");
+  }
+  btn.disabled = simIdx >= st.length;
+  btn.textContent = simIdx >= st.length ? "Scenario Complete" : "Step Through Event (" + (simIdx + 1) + " / " + st.length + ")";
+}
+
+function copilot(t) {
+  const ag = (t.reasoning_steps || []).filter(function(s) { return s.includes("agent:") && !s.includes("score=0.00"); }).map(function(s) { return s.split(":")[0].trim(); }).join(" + ") || "CollectiveOrchestrator";
+  return "Blocked account <strong>" + t.account_id + "</strong> at Step " + t.step + " (composite risk <strong>" + t.combined_risk_score + "</strong>). Meko Collective Memory fused cross-agent signals from <strong>" + ag + "</strong> against promoted ATO playbooks to contain the account before financial drain.";
+}
+
+fetch("/api/report").then(function(r) { return r.json(); }).then(function(data) {
+  const wm = data.with_meko, wo = data.without_meko, cmp = data.comparison;
+  const rows = wm.campaign_results.map(function(c, i) {
+    const b = wo.campaign_results[i];
+    const mCol = c.caught_before_takeover ? '<span class="pill good">Caught @ Step ' + c.detected_step + ' (-' + c.steps_early + ' steps)</span>' : '<span class="pill bad">' + c.action_taken + '</span>';
+    const bCol = (b && b.caught_before_takeover) ? '<span class="pill warn">Step ' + b.detected_step + '</span>' : '<span class="pill bad">Missed / Late</span>';
+    return '<tr><td><strong>' + c.campaign_id + '</strong></td><td>' + c.account_id + '</td><td>' + c.attack_pattern + '</td><td>Step ' + c.start_step + ' &rarr; ' + c.terminal_step + '</td><td>' + mCol + '</td><td>' + bCol + '</td></tr>';
+  }).join("");
+
+  const traces = (wm.sample_traces || []).slice(0, 4).map(function(t) {
+    return '<div style="margin-bottom:16px;">' +
+      '<div><strong>' + t.trace_id + '</strong> &middot; Account <code>' + t.account_id + '</code> &middot; Step ' + t.step + ' &middot; <span class="pill good">' + t.action + '</span> (score=' + t.combined_risk_score + ')</div>' +
+      '<div class="copilot-box"><strong style="font-size:11px;text-transform:uppercase;color:var(--accent);">Analyst Copilot Summary:</strong> ' + copilot(t) + '</div>' +
+      '<div class="trace-box">' + t.reasoning_steps.join("\n") + '</div>' +
+    '</div>';
+  }).join("");
+
+  document.getElementById("app").innerHTML =
+    '<div class="grid">' +
+      '<div class="card"><div class="kpi-label">Early Takeovers Prevented (Meko)</div><div class="kpi-val" style="color:var(--good)">' + wm.campaigns_caught_before_takeover + ' / ' + wm.total_campaigns + '</div><div class="kpi-sub">' + wm.detection_rate_pct + '% caught before drain (vs ' + wo.detection_rate_pct + '% isolated)</div></div>' +

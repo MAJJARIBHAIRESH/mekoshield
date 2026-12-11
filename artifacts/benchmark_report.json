@@ -1,0 +1,2192 @@
+{
+  "with_meko": {
+    "mode_name": "MekoShield (Collective Memory)",
+    "shared_memory_enabled": true,
+    "total_events": 2000,
+    "total_campaigns": 18,
+    "campaigns_caught_before_takeover": 18,
+    "campaigns_missed_or_late": 0,
+    "detection_rate_pct": 100.0,
+    "avg_steps_early": 18.0,
+    "false_positives": 0,
+    "false_positive_rate_pct": 0.0,
+    "memories_saved": 130,
+    "memories_promoted": 3,
+    "total_tokens": 1772344,
+    "avg_tokens_per_event": 886.17,
+    "avg_latency_ms": 9.696,
+    "campaign_results": [
+      {
+        "campaign_id": "camp_01",
+        "account_id": "acc_1071",
+        "attack_pattern": "credential_stuffing_to_drain",
+        "start_step": 45,
+        "terminal_step": 64,
+        "detected_step": 45,
+        "caught_before_takeover": true,
+        "steps_early": 19,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_2f0a395a9403"
+      },
+      {
+        "campaign_id": "camp_02",
+        "account_id": "acc_1068",
+        "attack_pattern": "sim_swap_mfa_bypass",
+        "start_step": 149,
+        "terminal_step": 171,
+        "detected_step": 149,
+        "caught_before_takeover": true,
+        "steps_early": 22,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_56dbfc6d07a2"
+      },
+      {
+        "campaign_id": "camp_03",
+        "account_id": "acc_1033",
+        "attack_pattern": "session_hijack_lateral",
+        "start_step": 253,
+        "terminal_step": 274,
+        "detected_step": 253,
+        "caught_before_takeover": true,
+        "steps_early": 21,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_f6a857782843"
+      },
+      {
+        "campaign_id": "camp_04",
+        "account_id": "acc_1074",
+        "attack_pattern": "low_and_slow_recon",
+        "start_step": 357,
+        "terminal_step": 373,
+        "detected_step": 357,
+        "caught_before_takeover": true,
+        "steps_early": 16,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_d3c5f0e3b26d"
+      },
+      {
+        "campaign_id": "camp_05",
+        "account_id": "acc_1054",
+        "attack_pattern": "credential_stuffing_to_drain",
+        "start_step": 461,
+        "terminal_step": 477,
+        "detected_step": 461,
+        "caught_before_takeover": true,
+        "steps_early": 16,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_85e27bc6f046"
+      },
+      {
+        "campaign_id": "camp_06",
+        "account_id": "acc_1076",
+        "attack_pattern": "sim_swap_mfa_bypass",
+        "start_step": 565,
+        "terminal_step": 583,
+        "detected_step": 565,
+        "caught_before_takeover": true,
+        "steps_early": 18,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_b5472299a7e3"
+      },
+      {
+        "campaign_id": "camp_07",
+        "account_id": "acc_1051",
+        "attack_pattern": "session_hijack_lateral",
+        "start_step": 669,
+        "terminal_step": 686,
+        "detected_step": 669,
+        "caught_before_takeover": true,
+        "steps_early": 17,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_d977e815e7da"
+      },
+      {
+        "campaign_id": "camp_08",
+        "account_id": "acc_1046",
+        "attack_pattern": "low_and_slow_recon",
+        "start_step": 773,
+        "terminal_step": 790,
+        "detected_step": 773,
+        "caught_before_takeover": true,
+        "steps_early": 17,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_647dbef044e1"
+      },
+      {
+        "campaign_id": "camp_09",
+        "account_id": "acc_1028",
+        "attack_pattern": "credential_stuffing_to_drain",
+        "start_step": 877,
+        "terminal_step": 899,
+        "detected_step": 877,
+        "caught_before_takeover": true,
+        "steps_early": 22,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_c8bf4da583f6"
+      },
+      {
+        "campaign_id": "camp_10",
+        "account_id": "acc_1017",
+        "attack_pattern": "sim_swap_mfa_bypass",
+        "start_step": 981,
+        "terminal_step": 997,
+        "detected_step": 981,
+        "caught_before_takeover": true,
+        "steps_early": 16,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_29fda825d942"
+      },
+      {
+        "campaign_id": "camp_11",
+        "account_id": "acc_1065",
+        "attack_pattern": "session_hijack_lateral",
+        "start_step": 1085,
+        "terminal_step": 1106,
+        "detected_step": 1085,
+        "caught_before_takeover": true,
+        "steps_early": 21,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_7a9884b3fedb"
+      },
+      {
+        "campaign_id": "camp_12",
+        "account_id": "acc_1063",
+        "attack_pattern": "low_and_slow_recon",
+        "start_step": 1189,
+        "terminal_step": 1207,
+        "detected_step": 1189,
+        "caught_before_takeover": true,
+        "steps_early": 18,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_b7c1e63eeddb"
+      },
+      {
+        "campaign_id": "camp_13",
+        "account_id": "acc_1011",
+        "attack_pattern": "credential_stuffing_to_drain",
+        "start_step": 1293,
+        "terminal_step": 1308,
+        "detected_step": 1293,
+        "caught_before_takeover": true,
+        "steps_early": 15,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_fe5e20ca2e0e"
+      },
+      {
+        "campaign_id": "camp_14",
+        "account_id": "acc_1006",
+        "attack_pattern": "sim_swap_mfa_bypass",
+        "start_step": 1397,
+        "terminal_step": 1414,
+        "detected_step": 1397,
+        "caught_before_takeover": true,
+        "steps_early": 17,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_11a9cf93eecf"
+      },
+      {
+        "campaign_id": "camp_15",
+        "account_id": "acc_1014",
+        "attack_pattern": "session_hijack_lateral",
+        "start_step": 1501,
+        "terminal_step": 1518,
+        "detected_step": 1501,
+        "caught_before_takeover": true,
+        "steps_early": 17,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_d7f80085cdd6"
+      },
+      {
+        "campaign_id": "camp_16",
+        "account_id": "acc_1019",
+        "attack_pattern": "low_and_slow_recon",
+        "start_step": 1605,
+        "terminal_step": 1620,
+        "detected_step": 1605,
+        "caught_before_takeover": true,
+        "steps_early": 15,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_00aa10619055"
+      },
+      {
+        "campaign_id": "camp_17",
+        "account_id": "acc_1020",
+        "attack_pattern": "credential_stuffing_to_drain",
+        "start_step": 1709,
+        "terminal_step": 1726,
+        "detected_step": 1709,
+        "caught_before_takeover": true,
+        "steps_early": 17,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_2c1d19213f70"
+      },
+      {
+        "campaign_id": "camp_18",
+        "account_id": "acc_1050",
+        "attack_pattern": "sim_swap_mfa_bypass",
+        "start_step": 1813,
+        "terminal_step": 1833,
+        "detected_step": 1813,
+        "caught_before_takeover": true,
+        "steps_early": 20,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_a32bd095300c"
+      }
+    ],
+    "sample_traces": [
+      {
+        "trace_id": "tr_2f0a395a9403",
+        "event_id": "evt_00045",
+        "account_id": "acc_1071",
+        "step": 45,
+        "timestamp": "2026-12-01T08:16:30+00:00",
+        "action": "BLOCK_AND_CONTAIN",
+        "combined_risk_score": 0.99,
+        "shared_memory_enabled": true,
+        "contributing_agents": [
+          "identity_agent",
+          "device_agent"
+        ],
+        "retrieved_context_ids": [
+          "mem_481d5f5d5e4a",
+          "mem_9967f8a50add",
+          "kb_37da0ea915b7"
+        ],
+        "promoted_memory_ids": [
+          "kb_41a7ff758586",
+          "kb_2810e781283c"
+        ],
+        "total_tokens": 706,
+        "total_latency_ms": 40.619,
+        "reasoning_steps": [
+          "identity_agent: score=0.54 (Foreign login from RU/Novosibirsk (home=US); Matched 1 promoted ATO playbook patterns)",
+          "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_01, HeadlessChrome/129.0.6668.70); Meko memory shows prior risk from identity_agent)",
+          "transaction_agent: score=0.00 (Non-transactional event)",
+          "Meko Collective Memory linked prior signals from: device_agent, identity_agent",
+          "Self-Learning Loop promoted 2 memory item(s) to Shared Knowledge"
+        ],
+        "outcome_note": ""
+      },
+      {
+        "trace_id": "tr_56dbfc6d07a2",
+        "event_id": "evt_00149",
+        "account_id": "acc_1068",
+        "step": 149,
+        "timestamp": "2026-12-01T08:54:38+00:00",
+        "action": "BLOCK_AND_CONTAIN",
+        "combined_risk_score": 0.87,
+        "shared_memory_enabled": true,
+        "contributing_agents": [
+          "device_agent"
+        ],
+        "retrieved_context_ids": [
+          "mem_1f9fbe38b01d",
+          "kb_2810e781283c",
+          "kb_e8f1a17a9ecc",
+          "kb_37da0ea915b7",
+          "kb_41a7ff758586"
+        ],
+        "promoted_memory_ids": [],
+        "total_tokens": 938,
+        "total_latency_ms": 13.47,
+        "reasoning_steps": [
+          "identity_agent: score=0.00 (Identity telemetry nominal)",
+          "device_agent: score=0.62 (Untrusted device/UA (dev_rogue_02, python-requests/2.32.3))",
+          "transaction_agent: score=0.00 (Non-transactional event)",
+          "Meko Collective Memory linked prior signals from: device_agent"
+        ],
+        "outcome_note": ""
+      },
+      {
+        "trace_id": "tr_f6a857782843",
+        "event_id": "evt_00253",
+        "account_id": "acc_1033",
+        "step": 253,
+        "timestamp": "2026-12-01T09:32:46+00:00",
+        "action": "BLOCK_AND_CONTAIN",
+        "combined_risk_score": 0.99,
+        "shared_memory_enabled": true,
+        "contributing_agents": [
+          "identity_agent",
+          "device_agent"
+        ],
+        "retrieved_context_ids": [
+          "mem_39909ee82107",
+          "mem_f522c72659dc",
+          "kb_41a7ff758586",
+          "kb_e8f1a17a9ecc",
+          "kb_2810e781283c",
+          "kb_37da0ea915b7"
+        ],
+        "promoted_memory_ids": [],
+        "total_tokens": 902,
+        "total_latency_ms": 17.064,
+        "reasoning_steps": [
+          "identity_agent: score=0.60 (Foreign login from NG/Lagos (home=CA); Matched 4 promoted ATO playbook patterns)",
+          "device_agent: score=0.74 (Untrusted device/UA (dev_home_033, Mozilla/5.0); Meko memory shows prior risk from identity_agent)",
+          "transaction_agent: score=0.00 (Non-transactional event)",
+          "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+        ],
+        "outcome_note": ""
+      },
+      {
+        "trace_id": "tr_d3c5f0e3b26d",
+        "event_id": "evt_00357",
+        "account_id": "acc_1074",
+        "step": 357,
+        "timestamp": "2026-12-01T10:10:54+00:00",
+        "action": "BLOCK_AND_CONTAIN",
+        "combined_risk_score": 0.99,
+        "shared_memory_enabled": true,
+        "contributing_agents": [
+          "identity_agent",
+          "device_agent"
+        ],
+        "retrieved_context_ids": [
+          "mem_3fc013bad453",
+          "mem_0f14969094fa",
+          "kb_41a7ff758586",
+          "kb_e8f1a17a9ecc",
+          "kb_2810e781283c",
+          "kb_37da0ea915b7"
+        ],
+        "promoted_memory_ids": [],
+        "total_tokens": 898,
+        "total_latency_ms": 18.559,
+        "reasoning_steps": [
+          "identity_agent: score=0.54 (Foreign login from VN/Ho Chi Minh City (home=DE); Matched 4 promoted ATO playbook patterns)",
+          "device_agent: score=0.74 (Untrusted device/UA (dev_home_074, HeadlessChrome/129.0.6668.70); Meko memory shows prior risk from identity_agent)",
+          "transaction_agent: score=0.00 (Non-transactional event)",
+          "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+        ],
+        "outcome_note": ""
+      },
+      {
+        "trace_id": "tr_85e27bc6f046",
+        "event_id": "evt_00461",
+        "account_id": "acc_1054",
+        "step": 461,
+        "timestamp": "2026-12-01T10:49:02+00:00",
+        "action": "BLOCK_AND_CONTAIN",
+        "combined_risk_score": 0.99,
+        "shared_memory_enabled": true,
+        "contributing_agents": [
+          "identity_agent",
+          "device_agent"
+        ],
+        "retrieved_context_ids": [
+          "mem_ee4fbc9a5688",
+          "mem_8a1c35949cf2",
+          "kb_41a7ff758586",
+          "kb_e8f1a17a9ecc",
+          "kb_2810e781283c",
+          "kb_37da0ea915b7"
+        ],
+        "promoted_memory_ids": [],
+        "total_tokens": 960,
+        "total_latency_ms": 58.521,
+        "reasoning_steps": [
+          "identity_agent: score=0.54 (Foreign login from BR/Sao Paulo (home=CA); Matched 4 promoted ATO playbook patterns)",
+          "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_05, python-requests/2.32.3); Meko memory shows prior risk from identity_agent)",
+          "transaction_agent: score=0.00 (Non-transactional event)",
+          "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+        ],
+        "outcome_note": ""
+      },
+      {
+        "trace_id": "tr_b5472299a7e3",
+        "event_id": "evt_00565",
+        "account_id": "acc_1076",
+        "step": 565,
+        "timestamp": "2026-12-01T11:27:10+00:00",
+        "action": "BLOCK_AND_CONTAIN",
+        "combined_risk_score": 0.87,
+        "shared_memory_enabled": true,
+        "contributing_agents": [
+          "device_agent"
+        ],
+        "retrieved_context_ids": [
+          "mem_b7270fd49c4f",
+          "kb_37da0ea915b7",
+          "kb_e8f1a17a9ecc",
+          "kb_2810e781283c",
+          "kb_41a7ff758586"
+        ],
+        "promoted_memory_ids": [],
+        "total_tokens": 944,
+        "total_latency_ms": 41.194,
+        "reasoning_steps": [
+          "identity_agent: score=0.00 (Identity telemetry nominal)",
+          "device_agent: score=0.62 (Untrusted device/UA (dev_rogue_06, Mozilla/5.0))",
+          "transaction_agent: score=0.00 (Non-transactional event)",
+          "Meko Collective Memory linked prior signals from: device_agent"
+        ],
+        "outcome_note": ""
+      }
+    ]
+  },
+  "without_meko": {
+    "mode_name": "Baseline (Isolated Agents, No Shared Memory)",
+    "shared_memory_enabled": false,
+    "total_events": 2000,
+    "total_campaigns": 18,
+    "campaigns_caught_before_takeover": 0,
+    "campaigns_missed_or_late": 18,
+    "detection_rate_pct": 0.0,
+    "avg_steps_early": 0.0,
+    "false_positives": 0,
+    "false_positive_rate_pct": 0.0,
+    "memories_saved": 0,
+    "memories_promoted": 0,
+    "total_tokens": 4912098,
+    "avg_tokens_per_event": 2456.05,
+    "avg_latency_ms": 12.306,
+    "campaign_results": [
+      {
+        "campaign_id": "camp_01",
+        "account_id": "acc_1071",
+        "attack_pattern": "credential_stuffing_to_drain",
+        "start_step": 45,
+        "terminal_step": 64,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "camp_02",
+        "account_id": "acc_1068",
+        "attack_pattern": "sim_swap_mfa_bypass",
+        "start_step": 149,
+        "terminal_step": 171,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "camp_03",
+        "account_id": "acc_1033",
+        "attack_pattern": "session_hijack_lateral",
+        "start_step": 253,
+        "terminal_step": 274,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "camp_04",
+        "account_id": "acc_1074",
+        "attack_pattern": "low_and_slow_recon",
+        "start_step": 357,
+        "terminal_step": 373,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "camp_05",
+        "account_id": "acc_1054",
+        "attack_pattern": "credential_stuffing_to_drain",
+        "start_step": 461,
+        "terminal_step": 477,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "camp_06",
+        "account_id": "acc_1076",
+        "attack_pattern": "sim_swap_mfa_bypass",
+        "start_step": 565,
+        "terminal_step": 583,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "camp_07",
+        "account_id": "acc_1051",
+        "attack_pattern": "session_hijack_lateral",
+        "start_step": 669,
+        "terminal_step": 686,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "camp_08",
+        "account_id": "acc_1046",
+        "attack_pattern": "low_and_slow_recon",
+        "start_step": 773,
+        "terminal_step": 790,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "camp_09",
+        "account_id": "acc_1028",
+        "attack_pattern": "credential_stuffing_to_drain",
+        "start_step": 877,
+        "terminal_step": 899,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "camp_10",
+        "account_id": "acc_1017",
+        "attack_pattern": "sim_swap_mfa_bypass",
+        "start_step": 981,
+        "terminal_step": 997,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "camp_11",
+        "account_id": "acc_1065",
+        "attack_pattern": "session_hijack_lateral",
+        "start_step": 1085,
+        "terminal_step": 1106,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "camp_12",
+        "account_id": "acc_1063",
+        "attack_pattern": "low_and_slow_recon",
+        "start_step": 1189,
+        "terminal_step": 1207,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "camp_13",
+        "account_id": "acc_1011",
+        "attack_pattern": "credential_stuffing_to_drain",
+        "start_step": 1293,
+        "terminal_step": 1308,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "camp_14",
+        "account_id": "acc_1006",
+        "attack_pattern": "sim_swap_mfa_bypass",
+        "start_step": 1397,
+        "terminal_step": 1414,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "camp_15",
+        "account_id": "acc_1014",
+        "attack_pattern": "session_hijack_lateral",
+        "start_step": 1501,
+        "terminal_step": 1518,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "camp_16",
+        "account_id": "acc_1019",
+        "attack_pattern": "low_and_slow_recon",
+        "start_step": 1605,
+        "terminal_step": 1620,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "camp_17",
+        "account_id": "acc_1020",
+        "attack_pattern": "credential_stuffing_to_drain",
+        "start_step": 1709,
+        "terminal_step": 1726,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "camp_18",
+        "account_id": "acc_1050",
+        "attack_pattern": "sim_swap_mfa_bypass",
+        "start_step": 1813,
+        "terminal_step": 1833,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      }
+    ],
+    "sample_traces": []
+  },
+  "comparison": {
+    "early_catch_lift_campaigns": 18,
+    "detection_rate_delta_pct": 100.0,
+    "token_savings_pct": 63.92,
+    "avg_steps_early_meko": 18.0,
+    "avg_steps_early_baseline": 0.0
+  },
+  "traces_sample": [
+    {
+      "trace_id": "tr_2f0a395a9403",
+      "event_id": "evt_00045",
+      "account_id": "acc_1071",
+      "step": 45,
+      "timestamp": "2026-12-01T08:16:30+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "identity_agent",
+        "device_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_481d5f5d5e4a",
+        "mem_9967f8a50add",
+        "kb_37da0ea915b7"
+      ],
+      "promoted_memory_ids": [
+        "kb_41a7ff758586",
+        "kb_2810e781283c"
+      ],
+      "total_tokens": 706,
+      "total_latency_ms": 40.619,
+      "reasoning_steps": [
+        "identity_agent: score=0.54 (Foreign login from RU/Novosibirsk (home=US); Matched 1 promoted ATO playbook patterns)",
+        "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_01, HeadlessChrome/129.0.6668.70); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent",
+        "Self-Learning Loop promoted 2 memory item(s) to Shared Knowledge"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_1ccb8c6cfba9",
+      "event_id": "evt_00051",
+      "account_id": "acc_1071",
+      "step": 51,
+      "timestamp": "2026-12-01T08:18:42+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_481d5f5d5e4a",
+        "mem_9967f8a50add",
+        "kb_41a7ff758586",
+        "kb_2810e781283c",
+        "kb_37da0ea915b7"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 990,
+      "total_latency_ms": 8.518,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_a78bfa7f76b2",
+      "event_id": "evt_00052",
+      "account_id": "acc_1071",
+      "step": 52,
+      "timestamp": "2026-12-01T08:19:04+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "device_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_9967f8a50add",
+        "mem_921be7e2d4b2",
+        "mem_481d5f5d5e4a",
+        "kb_2810e781283c",
+        "kb_41a7ff758586",
+        "kb_37da0ea915b7"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 928,
+      "total_latency_ms": 22.292,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.92 (Untrusted device/UA (dev_rogue_01, HeadlessChrome/129.0.6668.70); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_ad18ff68c2f4",
+      "event_id": "evt_00060",
+      "account_id": "acc_1071",
+      "step": 60,
+      "timestamp": "2026-12-01T08:22:00+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "identity_agent",
+        "device_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_4bee4e1b97b9",
+        "mem_9967f8a50add",
+        "mem_921be7e2d4b2",
+        "mem_643818fa1cbb",
+        "mem_481d5f5d5e4a",
+        "kb_2810e781283c"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 792,
+      "total_latency_ms": 36.774,
+      "reasoning_steps": [
+        "identity_agent: score=0.96 (Foreign mfa_reset from RU/Novosibirsk (home=US); Correlated with 2 prior cross-agent Meko memories; Matched 2 promoted ATO playbook patterns)",
+        "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_01, HeadlessChrome/129.0.6668.70); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_8eb5b3803644",
+      "event_id": "evt_00064",
+      "account_id": "acc_1071",
+      "step": 64,
+      "timestamp": "2026-12-01T08:23:28+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "device_agent",
+        "transaction_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_64c3ed9f4b1f",
+        "mem_9967f8a50add",
+        "mem_921be7e2d4b2",
+        "mem_643818fa1cbb",
+        "mem_d1484adad3fc",
+        "mem_481d5f5d5e4a"
+      ],
+      "promoted_memory_ids": [
+        "kb_e8f1a17a9ecc"
+      ],
+      "total_tokens": 796,
+      "total_latency_ms": 18.347,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_01, HeadlessChrome/129.0.6668.70); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.99 (Transfer $4398.57 (16.5x baseline) to mule_acct_camp_01; Preceded by 4 cross-agent ATO signals in Meko)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent",
+        "Self-Learning Loop promoted 1 memory item(s) to Shared Knowledge"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_56dbfc6d07a2",
+      "event_id": "evt_00149",
+      "account_id": "acc_1068",
+      "step": 149,
+      "timestamp": "2026-12-01T08:54:38+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.87,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "device_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_1f9fbe38b01d",
+        "kb_2810e781283c",
+        "kb_e8f1a17a9ecc",
+        "kb_37da0ea915b7",
+        "kb_41a7ff758586"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 938,
+      "total_latency_ms": 13.47,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.62 (Untrusted device/UA (dev_rogue_02, python-requests/2.32.3))",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_73fb9a2bef55",
+      "event_id": "evt_00151",
+      "account_id": "acc_1068",
+      "step": 151,
+      "timestamp": "2026-12-01T08:55:22+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_1f9fbe38b01d",
+        "kb_41a7ff758586",
+        "kb_e8f1a17a9ecc",
+        "kb_2810e781283c",
+        "kb_37da0ea915b7"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 990,
+      "total_latency_ms": 8.883,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_c1559b5bc552",
+      "event_id": "evt_00156",
+      "account_id": "acc_1068",
+      "step": 156,
+      "timestamp": "2026-12-01T08:57:12+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "identity_agent",
+        "device_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_29e187edc7b2",
+        "mem_1f9fbe38b01d",
+        "mem_feca0aa939e6",
+        "kb_2810e781283c",
+        "kb_e8f1a17a9ecc",
+        "kb_37da0ea915b7"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 980,
+      "total_latency_ms": 19.674,
+      "reasoning_steps": [
+        "identity_agent: score=0.96 (Foreign password_reset from RO/Bucharest (home=CA); Correlated with 1 prior cross-agent Meko memories; Matched 4 promoted ATO playbook patterns)",
+        "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_02, python-requests/2.32.3); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_10264e9ff015",
+      "event_id": "evt_00163",
+      "account_id": "acc_1068",
+      "step": 163,
+      "timestamp": "2026-12-01T08:59:46+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "identity_agent",
+        "device_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_3a35b8a59a0c",
+        "mem_1f9fbe38b01d",
+        "mem_feca0aa939e6",
+        "mem_491d393ada49",
+        "mem_29e187edc7b2",
+        "kb_e8f1a17a9ecc"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 874,
+      "total_latency_ms": 18.574,
+      "reasoning_steps": [
+        "identity_agent: score=0.96 (Foreign mfa_reset from RO/Bucharest (home=CA); Correlated with 2 prior cross-agent Meko memories; Matched 2 promoted ATO playbook patterns)",
+        "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_02, python-requests/2.32.3); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_eb29db67b3de",
+      "event_id": "evt_00167",
+      "account_id": "acc_1071",
+      "step": 167,
+      "timestamp": "2026-12-01T09:01:14+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_481d5f5d5e4a",
+        "mem_64c3ed9f4b1f",
+        "mem_9967f8a50add",
+        "mem_921be7e2d4b2",
+        "mem_643818fa1cbb",
+        "mem_d1484adad3fc"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 768,
+      "total_latency_ms": 10.251,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_75381cc7e0e4",
+      "event_id": "evt_00171",
+      "account_id": "acc_1068",
+      "step": 171,
+      "timestamp": "2026-12-01T09:02:42+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "device_agent",
+        "transaction_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_6c47bf4a637c",
+        "mem_1f9fbe38b01d",
+        "mem_feca0aa939e6",
+        "mem_491d393ada49",
+        "mem_ee36cbb7d201",
+        "mem_29e187edc7b2"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 740,
+      "total_latency_ms": 41.682,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_02, python-requests/2.32.3); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.99 (Transfer $1667.82 (14.0x baseline) to mule_acct_camp_02; Preceded by 5 cross-agent ATO signals in Meko)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_94d650133a00",
+      "event_id": "evt_00214",
+      "account_id": "acc_1068",
+      "step": 214,
+      "timestamp": "2026-12-01T09:18:28+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_6c47bf4a637c",
+        "mem_1f9fbe38b01d",
+        "mem_feca0aa939e6",
+        "mem_491d393ada49",
+        "mem_ee36cbb7d201",
+        "mem_29e187edc7b2"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 726,
+      "total_latency_ms": 8.351,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_7b98ff1b314f",
+      "event_id": "evt_00227",
+      "account_id": "acc_1068",
+      "step": 227,
+      "timestamp": "2026-12-01T09:23:14+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_6c47bf4a637c",
+        "mem_1f9fbe38b01d",
+        "mem_feca0aa939e6",
+        "mem_491d393ada49",
+        "mem_ee36cbb7d201",
+        "mem_29e187edc7b2"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 726,
+      "total_latency_ms": 10.03,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Transaction within normal behavioral envelope)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_f6a857782843",
+      "event_id": "evt_00253",
+      "account_id": "acc_1033",
+      "step": 253,
+      "timestamp": "2026-12-01T09:32:46+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "identity_agent",
+        "device_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_39909ee82107",
+        "mem_f522c72659dc",
+        "kb_41a7ff758586",
+        "kb_e8f1a17a9ecc",
+        "kb_2810e781283c",
+        "kb_37da0ea915b7"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 902,
+      "total_latency_ms": 17.064,
+      "reasoning_steps": [
+        "identity_agent: score=0.60 (Foreign login from NG/Lagos (home=CA); Matched 4 promoted ATO playbook patterns)",
+        "device_agent: score=0.74 (Untrusted device/UA (dev_home_033, Mozilla/5.0); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_1a4d22fbed5c",
+      "event_id": "evt_00260",
+      "account_id": "acc_1033",
+      "step": 260,
+      "timestamp": "2026-12-01T09:35:20+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "device_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_39909ee82107",
+        "mem_c004122eec69",
+        "mem_f522c72659dc",
+        "kb_e8f1a17a9ecc",
+        "kb_2810e781283c",
+        "kb_41a7ff758586"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 990,
+      "total_latency_ms": 13.736,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.92 (Untrusted device/UA (dev_rogue_03, Mozilla/5.0); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_4e3cd5631c87",
+      "event_id": "evt_00264",
+      "account_id": "acc_1033",
+      "step": 264,
+      "timestamp": "2026-12-01T09:36:48+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_39909ee82107",
+        "mem_c004122eec69",
+        "mem_f522c72659dc",
+        "kb_41a7ff758586",
+        "kb_e8f1a17a9ecc",
+        "kb_2810e781283c"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 1002,
+      "total_latency_ms": 9.151,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_341528b895b2",
+      "event_id": "evt_00266",
+      "account_id": "acc_1071",
+      "step": 266,
+      "timestamp": "2026-12-01T09:37:32+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_64c3ed9f4b1f",
+        "mem_9967f8a50add",
+        "mem_921be7e2d4b2",
+        "mem_643818fa1cbb",
+        "mem_d1484adad3fc",
+        "kb_e8f1a17a9ecc"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 750,
+      "total_latency_ms": 9.337,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Transaction within normal behavioral envelope)",
+        "Meko Collective Memory linked prior signals from: device_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_5c8456eac051",
+      "event_id": "evt_00268",
+      "account_id": "acc_1033",
+      "step": 268,
+      "timestamp": "2026-12-01T09:38:16+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "identity_agent",
+        "device_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_91636a6ce09f",
+        "mem_c004122eec69",
+        "mem_de31a8530178",
+        "mem_f522c72659dc",
+        "mem_39909ee82107",
+        "kb_e8f1a17a9ecc"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 866,
+      "total_latency_ms": 19.956,
+      "reasoning_steps": [
+        "identity_agent: score=0.96 (Foreign password_reset from NG/Lagos (home=CA); Correlated with 2 prior cross-agent Meko memories; Matched 2 promoted ATO playbook patterns)",
+        "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_03, Mozilla/5.0); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_7c92193b7a96",
+      "event_id": "evt_00274",
+      "account_id": "acc_1033",
+      "step": 274,
+      "timestamp": "2026-12-01T09:40:28+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "device_agent",
+        "transaction_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_7c4bb3e3cd0a",
+        "mem_91636a6ce09f",
+        "mem_c004122eec69",
+        "mem_de31a8530178",
+        "mem_2fc2b5300bd6",
+        "mem_39909ee82107"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 800,
+      "total_latency_ms": 19.49,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_03, Mozilla/5.0); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.99 (Transfer $5199.92 (19.0x baseline) to mule_acct_camp_03; Preceded by 5 cross-agent ATO signals in Meko)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_a57099914968",
+      "event_id": "evt_00309",
+      "account_id": "acc_1071",
+      "step": 309,
+      "timestamp": "2026-12-01T09:53:18+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_64c3ed9f4b1f",
+        "mem_9967f8a50add",
+        "mem_921be7e2d4b2",
+        "mem_643818fa1cbb",
+        "mem_d1484adad3fc",
+        "kb_e8f1a17a9ecc"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 750,
+      "total_latency_ms": 9.83,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Transaction within normal behavioral envelope)",
+        "Meko Collective Memory linked prior signals from: device_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_9d2cdcaf8233",
+      "event_id": "evt_00315",
+      "account_id": "acc_1071",
+      "step": 315,
+      "timestamp": "2026-12-01T09:55:30+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_481d5f5d5e4a",
+        "mem_64c3ed9f4b1f",
+        "mem_9967f8a50add",
+        "mem_921be7e2d4b2",
+        "mem_643818fa1cbb",
+        "mem_d1484adad3fc"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 768,
+      "total_latency_ms": 10.418,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_d3c5f0e3b26d",
+      "event_id": "evt_00357",
+      "account_id": "acc_1074",
+      "step": 357,
+      "timestamp": "2026-12-01T10:10:54+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "identity_agent",
+        "device_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_3fc013bad453",
+        "mem_0f14969094fa",
+        "kb_41a7ff758586",
+        "kb_e8f1a17a9ecc",
+        "kb_2810e781283c",
+        "kb_37da0ea915b7"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 898,
+      "total_latency_ms": 18.559,
+      "reasoning_steps": [
+        "identity_agent: score=0.54 (Foreign login from VN/Ho Chi Minh City (home=DE); Matched 4 promoted ATO playbook patterns)",
+        "device_agent: score=0.74 (Untrusted device/UA (dev_home_074, HeadlessChrome/129.0.6668.70); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_7fcaaefd444d",
+      "event_id": "evt_00361",
+      "account_id": "acc_1074",
+      "step": 361,
+      "timestamp": "2026-12-01T10:12:22+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "identity_agent",
+        "device_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_4480a3b9cd4f",
+        "mem_285a34b98195",
+        "mem_0f14969094fa",
+        "mem_3fc013bad453",
+        "kb_e8f1a17a9ecc",
+        "kb_2810e781283c"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 842,
+      "total_latency_ms": 19.377,
+      "reasoning_steps": [
+        "identity_agent: score=0.96 (Foreign mfa_reset from VN/Ho Chi Minh City (home=DE); Correlated with 1 prior cross-agent Meko memories; Matched 3 promoted ATO playbook patterns)",
+        "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_04, HeadlessChrome/129.0.6668.70); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_ef4c2fd85bbd",
+      "event_id": "evt_00365",
+      "account_id": "acc_1074",
+      "step": 365,
+      "timestamp": "2026-12-01T10:13:50+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "device_agent",
+        "transaction_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_353ffaf851f8",
+        "mem_285a34b98195",
+        "mem_f0626ee765e2",
+        "mem_0f14969094fa",
+        "mem_4480a3b9cd4f",
+        "mem_3fc013bad453"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 784,
+      "total_latency_ms": 17.943,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_04, HeadlessChrome/129.0.6668.70); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.85 (Transfer $477.67 (2.4x baseline) to mule_acct_camp_04; Preceded by 4 cross-agent ATO signals in Meko)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_20ba722f440e",
+      "event_id": "evt_00373",
+      "account_id": "acc_1074",
+      "step": 373,
+      "timestamp": "2026-12-01T10:16:46+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "device_agent",
+        "transaction_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_451aa6263261",
+        "mem_353ffaf851f8",
+        "mem_285a34b98195",
+        "mem_f0626ee765e2",
+        "mem_9264061771ca",
+        "mem_0f14969094fa"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 796,
+      "total_latency_ms": 22.433,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_04, HeadlessChrome/129.0.6668.70); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.99 (Transfer $3582.54 (18.0x baseline) to mule_acct_camp_04; Preceded by 4 cross-agent ATO signals in Meko)",
+        "Meko Collective Memory linked prior signals from: device_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_e83b98371be5",
+      "event_id": "evt_00416",
+      "account_id": "acc_1074",
+      "step": 416,
+      "timestamp": "2026-12-01T10:32:32+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_3fc013bad453",
+        "mem_353ffaf851f8",
+        "mem_451aa6263261",
+        "mem_285a34b98195",
+        "mem_f0626ee765e2",
+        "mem_9264061771ca"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 750,
+      "total_latency_ms": 9.947,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_4e1751d1c6f0",
+      "event_id": "evt_00444",
+      "account_id": "acc_1071",
+      "step": 444,
+      "timestamp": "2026-12-01T10:42:48+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_64c3ed9f4b1f",
+        "mem_9967f8a50add",
+        "mem_921be7e2d4b2",
+        "mem_643818fa1cbb",
+        "mem_d1484adad3fc",
+        "kb_e8f1a17a9ecc"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 750,
+      "total_latency_ms": 9.921,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Transaction within normal behavioral envelope)",
+        "Meko Collective Memory linked prior signals from: device_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_85e27bc6f046",
+      "event_id": "evt_00461",
+      "account_id": "acc_1054",
+      "step": 461,
+      "timestamp": "2026-12-01T10:49:02+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "identity_agent",
+        "device_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_ee4fbc9a5688",
+        "mem_8a1c35949cf2",
+        "kb_41a7ff758586",
+        "kb_e8f1a17a9ecc",
+        "kb_2810e781283c",
+        "kb_37da0ea915b7"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 960,
+      "total_latency_ms": 58.521,
+      "reasoning_steps": [
+        "identity_agent: score=0.54 (Foreign login from BR/Sao Paulo (home=CA); Matched 4 promoted ATO playbook patterns)",
+        "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_05, python-requests/2.32.3); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_ca41d69ed317",
+      "event_id": "evt_00467",
+      "account_id": "acc_1054",
+      "step": 467,
+      "timestamp": "2026-12-01T10:51:14+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "device_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_ee4fbc9a5688",
+        "mem_8a1c35949cf2",
+        "mem_c561415606bd",
+        "kb_2810e781283c",
+        "kb_41a7ff758586",
+        "kb_e8f1a17a9ecc"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 974,
+      "total_latency_ms": 13.832,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.92 (Untrusted device/UA (dev_rogue_05, python-requests/2.32.3); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_3a0f77dbc53f",
+      "event_id": "evt_00468",
+      "account_id": "acc_1074",
+      "step": 468,
+      "timestamp": "2026-12-01T10:51:36+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_451aa6263261",
+        "mem_353ffaf851f8",
+        "mem_285a34b98195",
+        "mem_f0626ee765e2",
+        "mem_9264061771ca",
+        "mem_0f14969094fa"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 750,
+      "total_latency_ms": 10.326,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Transaction within normal behavioral envelope)",
+        "Meko Collective Memory linked prior signals from: device_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_815f8b8fca0e",
+      "event_id": "evt_00473",
+      "account_id": "acc_1054",
+      "step": 473,
+      "timestamp": "2026-12-01T10:53:26+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "identity_agent",
+        "device_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_e2df2d47b9c5",
+        "mem_8a1c35949cf2",
+        "mem_c561415606bd",
+        "mem_c6569140bfab",
+        "mem_ee4fbc9a5688",
+        "kb_e8f1a17a9ecc"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 874,
+      "total_latency_ms": 47.502,
+      "reasoning_steps": [
+        "identity_agent: score=0.96 (Foreign mfa_reset from BR/Sao Paulo (home=CA); Correlated with 2 prior cross-agent Meko memories; Matched 2 promoted ATO playbook patterns)",
+        "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_05, python-requests/2.32.3); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_12ca9e11cd39",
+      "event_id": "evt_00477",
+      "account_id": "acc_1054",
+      "step": 477,
+      "timestamp": "2026-12-01T10:54:54+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "device_agent",
+        "transaction_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_d40e2c906f20",
+        "mem_8a1c35949cf2",
+        "mem_c561415606bd",
+        "mem_c6569140bfab",
+        "mem_bbf35d5185b9",
+        "mem_ee4fbc9a5688"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 740,
+      "total_latency_ms": 24.453,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_05, python-requests/2.32.3); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.99 (Transfer $3255.28 (16.5x baseline) to mule_acct_camp_05; Preceded by 5 cross-agent ATO signals in Meko)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_9015f9d57eb5",
+      "event_id": "evt_00498",
+      "account_id": "acc_1071",
+      "step": 498,
+      "timestamp": "2026-12-01T11:02:36+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_481d5f5d5e4a",
+        "mem_64c3ed9f4b1f",
+        "mem_9967f8a50add",
+        "mem_921be7e2d4b2",
+        "mem_643818fa1cbb",
+        "mem_d1484adad3fc"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 768,
+      "total_latency_ms": 13.264,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_95f68bcdc8a2",
+      "event_id": "evt_00510",
+      "account_id": "acc_1074",
+      "step": 510,
+      "timestamp": "2026-12-01T11:07:00+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_3fc013bad453",
+        "mem_353ffaf851f8",
+        "mem_451aa6263261",
+        "mem_285a34b98195",
+        "mem_f0626ee765e2",
+        "mem_9264061771ca"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 750,
+      "total_latency_ms": 12.803,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_b1a4c14e4178",
+      "event_id": "evt_00522",
+      "account_id": "acc_1033",
+      "step": 522,
+      "timestamp": "2026-12-01T11:11:24+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_39909ee82107",
+        "mem_7c4bb3e3cd0a",
+        "mem_91636a6ce09f",
+        "mem_c004122eec69",
+        "mem_de31a8530178",
+        "mem_2fc2b5300bd6"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 816,
+      "total_latency_ms": 16.959,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_b4d40658f882",
+      "event_id": "evt_00531",
+      "account_id": "acc_1071",
+      "step": 531,
+      "timestamp": "2026-12-01T11:14:42+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_481d5f5d5e4a",
+        "mem_64c3ed9f4b1f",
+        "mem_9967f8a50add",
+        "mem_921be7e2d4b2",
+        "mem_643818fa1cbb",
+        "mem_d1484adad3fc"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 768,
+      "total_latency_ms": 19.064,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_a174a12184fe",
+      "event_id": "evt_00556",
+      "account_id": "acc_1074",
+      "step": 556,
+      "timestamp": "2026-12-01T11:23:52+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_3fc013bad453",
+        "mem_353ffaf851f8",
+        "mem_451aa6263261",
+        "mem_285a34b98195",
+        "mem_f0626ee765e2",
+        "mem_9264061771ca"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 750,
+      "total_latency_ms": 10.818,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_454fa3558249",
+      "event_id": "evt_00557",
+      "account_id": "acc_1033",
+      "step": 557,
+      "timestamp": "2026-12-01T11:24:14+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_39909ee82107",
+        "mem_7c4bb3e3cd0a",
+        "mem_91636a6ce09f",
+        "mem_c004122eec69",
+        "mem_de31a8530178",
+        "mem_2fc2b5300bd6"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 816,
+      "total_latency_ms": 11.934,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_b5472299a7e3",
+      "event_id": "evt_00565",
+      "account_id": "acc_1076",
+      "step": 565,
+      "timestamp": "2026-12-01T11:27:10+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.87,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "device_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_b7270fd49c4f",
+        "kb_37da0ea915b7",
+        "kb_e8f1a17a9ecc",
+        "kb_2810e781283c",
+        "kb_41a7ff758586"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 944,
+      "total_latency_ms": 41.194,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.62 (Untrusted device/UA (dev_rogue_06, Mozilla/5.0))",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_901b35296eed",
+      "event_id": "evt_00566",
+      "account_id": "acc_1076",
+      "step": 566,
+      "timestamp": "2026-12-01T11:27:32+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_b7270fd49c4f",
+        "kb_41a7ff758586",
+        "kb_e8f1a17a9ecc",
+        "kb_2810e781283c",
+        "kb_37da0ea915b7"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 1008,
+      "total_latency_ms": 16.578,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_5664ab0ffeb6",
+      "event_id": "evt_00571",
+      "account_id": "acc_1076",
+      "step": 571,
+      "timestamp": "2026-12-01T11:29:22+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "identity_agent",
+        "device_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_c91bcf3ea708",
+        "mem_b7270fd49c4f",
+        "mem_7212d0b4c1ca",
+        "kb_37da0ea915b7",
+        "kb_e8f1a17a9ecc",
+        "kb_2810e781283c"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 998,
+      "total_latency_ms": 38.416,
+      "reasoning_steps": [
+        "identity_agent: score=0.96 (Foreign password_reset from RU/Novosibirsk (home=SG); Correlated with 1 prior cross-agent Meko memories; Matched 4 promoted ATO playbook patterns)",
+        "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_06, Mozilla/5.0); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_2bcf9ff61fe5",
+      "event_id": "evt_00573",
+      "account_id": "acc_1074",
+      "step": 573,
+      "timestamp": "2026-12-01T11:30:06+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_3fc013bad453",
+        "mem_353ffaf851f8",
+        "mem_451aa6263261",
+        "mem_285a34b98195",
+        "mem_f0626ee765e2",
+        "mem_9264061771ca"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 750,
+      "total_latency_ms": 9.276,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_48eb70defa0f",
+      "event_id": "evt_00578",
+      "account_id": "acc_1076",
+      "step": 578,
+      "timestamp": "2026-12-01T11:31:56+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "identity_agent",
+        "device_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_1b4f6e911734",
+        "mem_b7270fd49c4f",
+        "mem_7212d0b4c1ca",
+        "mem_29271cf5704e",
+        "mem_c91bcf3ea708",
+        "kb_e8f1a17a9ecc"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 866,
+      "total_latency_ms": 20.445,
+      "reasoning_steps": [
+        "identity_agent: score=0.96 (Foreign mfa_reset from RU/Novosibirsk (home=SG); Correlated with 2 prior cross-agent Meko memories; Matched 2 promoted ATO playbook patterns)",
+        "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_06, Mozilla/5.0); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_ecb5c445ce12",
+      "event_id": "evt_00583",
+      "account_id": "acc_1076",
+      "step": 583,
+      "timestamp": "2026-12-01T11:33:46+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "device_agent",
+        "transaction_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_db343e0c284f",
+        "mem_b7270fd49c4f",
+        "mem_7212d0b4c1ca",
+        "mem_29271cf5704e",
+        "mem_9edbe8c8f090",
+        "mem_c91bcf3ea708"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 800,
+      "total_latency_ms": 91.546,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_06, Mozilla/5.0); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.99 (Transfer $3638.88 (14.0x baseline) to mule_acct_camp_06; Preceded by 5 cross-agent ATO signals in Meko)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_e3d04062b93d",
+      "event_id": "evt_00600",
+      "account_id": "acc_1071",
+      "step": 600,
+      "timestamp": "2026-12-01T11:40:00+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_481d5f5d5e4a",
+        "mem_64c3ed9f4b1f",
+        "mem_9967f8a50add",
+        "mem_921be7e2d4b2",
+        "mem_643818fa1cbb",
+        "mem_d1484adad3fc"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 768,
+      "total_latency_ms": 10.2,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_bcbad4319d49",
+      "event_id": "evt_00603",
+      "account_id": "acc_1068",
+      "step": 603,
+      "timestamp": "2026-12-01T11:41:06+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_6c47bf4a637c",
+        "mem_1f9fbe38b01d",
+        "mem_feca0aa939e6",
+        "mem_491d393ada49",
+        "mem_ee36cbb7d201",
+        "mem_29e187edc7b2"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 726,
+      "total_latency_ms": 10.199,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_1189e4971a99",
+      "event_id": "evt_00619",
+      "account_id": "acc_1033",
+      "step": 619,
+      "timestamp": "2026-12-01T11:46:58+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_7c4bb3e3cd0a",
+        "mem_91636a6ce09f",
+        "mem_c004122eec69",
+        "mem_de31a8530178",
+        "mem_2fc2b5300bd6",
+        "mem_39909ee82107"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 798,
+      "total_latency_ms": 10.378,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Transaction within normal behavioral envelope)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_3fdaad2b43dd",
+      "event_id": "evt_00623",
+      "account_id": "acc_1074",
+      "step": 623,
+      "timestamp": "2026-12-01T11:48:26+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_3fc013bad453",
+        "mem_353ffaf851f8",
+        "mem_451aa6263261",
+        "mem_285a34b98195",
+        "mem_f0626ee765e2",
+        "mem_9264061771ca"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 750,
+      "total_latency_ms": 11.471,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_30e1102c5720",
+      "event_id": "evt_00639",
+      "account_id": "acc_1068",
+      "step": 639,
+      "timestamp": "2026-12-01T11:54:18+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.0,
+      "shared_memory_enabled": true,
+      "contributing_agents": [],
+      "retrieved_context_ids": [
+        "mem_6c47bf4a637c",
+        "mem_1f9fbe38b01d",
+        "mem_feca0aa939e6",
+        "mem_491d393ada49",
+        "mem_ee36cbb7d201",
+        "mem_29e187edc7b2"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 726,
+      "total_latency_ms": 11.235,
+      "reasoning_steps": [
+        "identity_agent: score=0.00 (Identity telemetry nominal)",
+        "device_agent: score=0.00 (Device fingerprint matches trusted baseline)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent, transaction_agent"
+      ],
+      "outcome_note": ""
+    },
+    {
+      "trace_id": "tr_d977e815e7da",
+      "event_id": "evt_00669",
+      "account_id": "acc_1051",
+      "step": 669,
+      "timestamp": "2026-12-01T12:05:18+00:00",
+      "action": "BLOCK_AND_CONTAIN",
+      "combined_risk_score": 0.99,
+      "shared_memory_enabled": true,
+      "contributing_agents": [
+        "identity_agent",
+        "device_agent"
+      ],
+      "retrieved_context_ids": [
+        "mem_29c1baf341df",
+        "mem_c897ae902c27",
+        "kb_41a7ff758586",
+        "kb_e8f1a17a9ecc",
+        "kb_2810e781283c",
+        "kb_37da0ea915b7"
+      ],
+      "promoted_memory_ids": [],
+      "total_tokens": 898,
+      "total_latency_ms": 24.528,
+      "reasoning_steps": [
+        "identity_agent: score=0.60 (Foreign login from RO/Bucharest (home=IN); Matched 4 promoted ATO playbook patterns)",
+        "device_agent: score=0.74 (Untrusted device/UA (dev_home_051, HeadlessChrome/129.0.6668.70); Meko memory shows prior risk from identity_agent)",
+        "transaction_agent: score=0.00 (Non-transactional event)",
+        "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+      ],
+      "outcome_note": ""
+    }
+  ]
+}

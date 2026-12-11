@@ -1,0 +1,3 @@
+[console_scripts]
+mekoshield-benchmark = mekoshield.runner:main
+mekoshield-dashboard = mekoshield.dashboard:main

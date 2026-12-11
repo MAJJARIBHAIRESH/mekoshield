@@ -1,0 +1,3 @@
+# MekoShield runs on Python 3.10+ standard library (zero mandatory external deps).
+# Optional test runner:
+pytest>=8.0

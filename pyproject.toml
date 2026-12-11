@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mekoshield"
+version = "1.0.0"
+description = "Collective Memory Account Takeover (ATO) Defense powered by Meko Context Engine"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [
+  {name = "MekoShield Team"}
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+mekoshield-benchmark = "mekoshield.runner:main"
+mekoshield-dashboard = "mekoshield.dashboard:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

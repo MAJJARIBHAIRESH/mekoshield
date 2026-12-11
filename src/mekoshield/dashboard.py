@@ -1,0 +1,55 @@
+"""Zero-dependency interactive MekoShield SOC and Decision Trace Explorer."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+from typing import Any
+
+from mekoshield.config import Settings
+from mekoshield.runner import run_ab_benchmark
+
+
+def serve(report: dict[str, Any], port: int = 8088) -> None:
+    payload = json.dumps(report).encode("utf-8")
+    html_path = Path(__file__).with_name("dashboard_ui.html")
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            if self.path == "/api/report":
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(payload)
+            else:
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(html_path.read_bytes())
+
+        def log_message(self, format: str, *args: object) -> None:
+            return
+
+    server = HTTPServer(("127.0.0.1", port), Handler)
+    print(f"MekoShield SOC Dashboard running at http://127.0.0.1:{port}")
+    server.serve_forever()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Serve MekoShield SOC Dashboard")
+    parser.add_argument("--port", type=int, default=8088)
+    parser.add_argument("--report", type=str, default="artifacts/benchmark_report.json")
+    args = parser.parse_args()
+
+    rp = Path(args.report)
+    if rp.exists():
+        report = json.loads(rp.read_text(encoding="utf-8"))
+    else:
+        report = run_ab_benchmark(Settings.load(), output_dir=rp.parent)
+    serve(report, port=args.port)
+
+
+if __name__ == "__main__":
+    main()
