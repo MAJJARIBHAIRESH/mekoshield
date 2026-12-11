@@ -1,0 +1,674 @@
+{
+  "with_meko": {
+    "mode_name": "MekoShield (NeurIPS Base.csv Real Data)",
+    "shared_memory_enabled": true,
+    "total_events": 2000,
+    "total_campaigns": 18,
+    "campaigns_caught_before_takeover": 18,
+    "campaigns_missed_or_late": 0,
+    "detection_rate_pct": 100.0,
+    "avg_steps_early": 6.0,
+    "false_positives": 0,
+    "false_positive_rate_pct": 0.0,
+    "memories_saved": 788,
+    "memories_promoted": 3,
+    "total_tokens": 1765814,
+    "avg_tokens_per_event": 882.91,
+    "avg_latency_ms": 8.041,
+    "campaign_results": [
+      {
+        "campaign_id": "baf_camp_01",
+        "account_id": "baf_acc_0001",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 109,
+        "terminal_step": 115,
+        "detected_step": 109,
+        "caught_before_takeover": true,
+        "steps_early": 6,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_44a5265c80e2"
+      },
+      {
+        "campaign_id": "baf_camp_02",
+        "account_id": "baf_acc_0002",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 217,
+        "terminal_step": 223,
+        "detected_step": 217,
+        "caught_before_takeover": true,
+        "steps_early": 6,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_81140f46208e"
+      },
+      {
+        "campaign_id": "baf_camp_03",
+        "account_id": "baf_acc_0003",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 325,
+        "terminal_step": 331,
+        "detected_step": 325,
+        "caught_before_takeover": true,
+        "steps_early": 6,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_a804ef966e07"
+      },
+      {
+        "campaign_id": "baf_camp_04",
+        "account_id": "baf_acc_0004",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 433,
+        "terminal_step": 439,
+        "detected_step": 433,
+        "caught_before_takeover": true,
+        "steps_early": 6,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_45fa228074aa"
+      },
+      {
+        "campaign_id": "baf_camp_05",
+        "account_id": "baf_acc_0005",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 541,
+        "terminal_step": 547,
+        "detected_step": 541,
+        "caught_before_takeover": true,
+        "steps_early": 6,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_fa2acbd14d64"
+      },
+      {
+        "campaign_id": "baf_camp_06",
+        "account_id": "baf_acc_0006",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 649,
+        "terminal_step": 655,
+        "detected_step": 649,
+        "caught_before_takeover": true,
+        "steps_early": 6,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_7eb155ed9929"
+      },
+      {
+        "campaign_id": "baf_camp_07",
+        "account_id": "baf_acc_0007",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 757,
+        "terminal_step": 763,
+        "detected_step": 757,
+        "caught_before_takeover": true,
+        "steps_early": 6,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_55e02b6d6fc6"
+      },
+      {
+        "campaign_id": "baf_camp_08",
+        "account_id": "baf_acc_0008",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 865,
+        "terminal_step": 871,
+        "detected_step": 865,
+        "caught_before_takeover": true,
+        "steps_early": 6,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_30759772bece"
+      },
+      {
+        "campaign_id": "baf_camp_09",
+        "account_id": "baf_acc_0009",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 973,
+        "terminal_step": 979,
+        "detected_step": 973,
+        "caught_before_takeover": true,
+        "steps_early": 6,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_e403b13f18b8"
+      },
+      {
+        "campaign_id": "baf_camp_10",
+        "account_id": "baf_acc_0010",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 1081,
+        "terminal_step": 1087,
+        "detected_step": 1081,
+        "caught_before_takeover": true,
+        "steps_early": 6,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_b3d74a37cb97"
+      },
+      {
+        "campaign_id": "baf_camp_11",
+        "account_id": "baf_acc_0011",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 1189,
+        "terminal_step": 1195,
+        "detected_step": 1189,
+        "caught_before_takeover": true,
+        "steps_early": 6,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_cbd40153713a"
+      },
+      {
+        "campaign_id": "baf_camp_12",
+        "account_id": "baf_acc_0012",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 1297,
+        "terminal_step": 1303,
+        "detected_step": 1297,
+        "caught_before_takeover": true,
+        "steps_early": 6,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_c8b40ab06727"
+      },
+      {
+        "campaign_id": "baf_camp_13",
+        "account_id": "baf_acc_0013",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 1405,
+        "terminal_step": 1411,
+        "detected_step": 1405,
+        "caught_before_takeover": true,
+        "steps_early": 6,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_683e2aa5a2a8"
+      },
+      {
+        "campaign_id": "baf_camp_14",
+        "account_id": "baf_acc_0014",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 1513,
+        "terminal_step": 1519,
+        "detected_step": 1513,
+        "caught_before_takeover": true,
+        "steps_early": 6,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_c6c011242550"
+      },
+      {
+        "campaign_id": "baf_camp_15",
+        "account_id": "baf_acc_0015",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 1621,
+        "terminal_step": 1627,
+        "detected_step": 1621,
+        "caught_before_takeover": true,
+        "steps_early": 6,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_0e3a3f370603"
+      },
+      {
+        "campaign_id": "baf_camp_16",
+        "account_id": "baf_acc_0016",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 1729,
+        "terminal_step": 1735,
+        "detected_step": 1729,
+        "caught_before_takeover": true,
+        "steps_early": 6,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_32bbeab3ee03"
+      },
+      {
+        "campaign_id": "baf_camp_17",
+        "account_id": "baf_acc_0017",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 1837,
+        "terminal_step": 1843,
+        "detected_step": 1837,
+        "caught_before_takeover": true,
+        "steps_early": 6,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_e9e8a0cc5779"
+      },
+      {
+        "campaign_id": "baf_camp_18",
+        "account_id": "baf_acc_0018",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 1945,
+        "terminal_step": 1951,
+        "detected_step": 1945,
+        "caught_before_takeover": true,
+        "steps_early": 6,
+        "action_taken": "BLOCK_AND_CONTAIN",
+        "trace_id": "tr_7535e9b14bf3"
+      }
+    ],
+    "sample_traces": [
+      {
+        "trace_id": "tr_44a5265c80e2",
+        "event_id": "baf_atk_01_1",
+        "account_id": "baf_acc_0001",
+        "step": 109,
+        "timestamp": "2026-12-02T12:01:00Z",
+        "action": "BLOCK_AND_CONTAIN",
+        "combined_risk_score": 0.99,
+        "shared_memory_enabled": true,
+        "contributing_agents": [
+          "identity_agent",
+          "device_agent"
+        ],
+        "retrieved_context_ids": [
+          "mem_679c09065d81",
+          "mem_af5442335f2a",
+          "kb_81d8f4fd7ae7"
+        ],
+        "promoted_memory_ids": [
+          "kb_ca7ffe2ca25c",
+          "kb_9ac5bd53c55b"
+        ],
+        "total_tokens": 702,
+        "total_latency_ms": 8.04,
+        "reasoning_steps": [
+          "identity_agent: score=0.60 (Foreign login from RU/Novosibirsk (home=US); Matched 1 promoted ATO playbook patterns)",
+          "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_01, HeadlessChrome/129.0.6668.70); Meko memory shows prior risk from identity_agent)",
+          "transaction_agent: score=0.00 (Non-transactional event)",
+          "Meko Collective Memory linked prior signals from: device_agent, identity_agent",
+          "Self-Learning Loop promoted 2 memory item(s) to Shared Knowledge"
+        ],
+        "outcome_note": ""
+      },
+      {
+        "trace_id": "tr_81140f46208e",
+        "event_id": "baf_atk_02_1",
+        "account_id": "baf_acc_0002",
+        "step": 217,
+        "timestamp": "2026-12-02T12:02:00Z",
+        "action": "BLOCK_AND_CONTAIN",
+        "combined_risk_score": 0.99,
+        "shared_memory_enabled": true,
+        "contributing_agents": [
+          "identity_agent",
+          "device_agent"
+        ],
+        "retrieved_context_ids": [
+          "mem_98cb51249b6b",
+          "mem_325af74a717f",
+          "mem_49971a9e9039",
+          "kb_ca7ffe2ca25c",
+          "kb_9ac5bd53c55b",
+          "kb_81d8f4fd7ae7"
+        ],
+        "promoted_memory_ids": [],
+        "total_tokens": 876,
+        "total_latency_ms": 8.515,
+        "reasoning_steps": [
+          "identity_agent: score=0.88 (Foreign login from NG/Lagos (home=US); Correlated with 1 prior cross-agent Meko memories; Matched 3 promoted ATO playbook patterns)",
+          "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_02, HeadlessChrome/129.0.6668.70); Meko memory shows prior risk from identity_agent)",
+          "transaction_agent: score=0.00 (Non-transactional event)",
+          "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+        ],
+        "outcome_note": ""
+      },
+      {
+        "trace_id": "tr_a804ef966e07",
+        "event_id": "baf_atk_03_1",
+        "account_id": "baf_acc_0003",
+        "step": 325,
+        "timestamp": "2026-12-02T12:03:00Z",
+        "action": "BLOCK_AND_CONTAIN",
+        "combined_risk_score": 0.99,
+        "shared_memory_enabled": true,
+        "contributing_agents": [
+          "identity_agent",
+          "device_agent"
+        ],
+        "retrieved_context_ids": [
+          "mem_295f2e5677c4",
+          "mem_c83f413476a5",
+          "kb_ca7ffe2ca25c",
+          "kb_9ac5bd53c55b",
+          "kb_81d8f4fd7ae7"
+        ],
+        "promoted_memory_ids": [],
+        "total_tokens": 894,
+        "total_latency_ms": 8.248,
+        "reasoning_steps": [
+          "identity_agent: score=0.60 (Foreign login from RU/Novosibirsk (home=US); Matched 3 promoted ATO playbook patterns)",
+          "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_03, HeadlessChrome/129.0.6668.70); Meko memory shows prior risk from identity_agent)",
+          "transaction_agent: score=0.00 (Non-transactional event)",
+          "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+        ],
+        "outcome_note": ""
+      },
+      {
+        "trace_id": "tr_45fa228074aa",
+        "event_id": "baf_atk_04_1",
+        "account_id": "baf_acc_0004",
+        "step": 433,
+        "timestamp": "2026-12-02T12:04:00Z",
+        "action": "BLOCK_AND_CONTAIN",
+        "combined_risk_score": 0.99,
+        "shared_memory_enabled": true,
+        "contributing_agents": [
+          "identity_agent",
+          "device_agent"
+        ],
+        "retrieved_context_ids": [
+          "mem_895a37ced9cb",
+          "mem_28dd3eb4d14e",
+          "kb_ca7ffe2ca25c",
+          "kb_d4195fcca01f",
+          "kb_9ac5bd53c55b",
+          "kb_81d8f4fd7ae7"
+        ],
+        "promoted_memory_ids": [],
+        "total_tokens": 882,
+        "total_latency_ms": 8.534,
+        "reasoning_steps": [
+          "identity_agent: score=0.60 (Foreign login from NG/Lagos (home=US); Matched 4 promoted ATO playbook patterns)",
+          "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_04, HeadlessChrome/129.0.6668.70); Meko memory shows prior risk from identity_agent)",
+          "transaction_agent: score=0.00 (Non-transactional event)",
+          "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+        ],
+        "outcome_note": ""
+      },
+      {
+        "trace_id": "tr_fa2acbd14d64",
+        "event_id": "baf_atk_05_1",
+        "account_id": "baf_acc_0005",
+        "step": 541,
+        "timestamp": "2026-12-02T12:05:00Z",
+        "action": "BLOCK_AND_CONTAIN",
+        "combined_risk_score": 0.99,
+        "shared_memory_enabled": true,
+        "contributing_agents": [
+          "identity_agent",
+          "device_agent"
+        ],
+        "retrieved_context_ids": [
+          "mem_6cfb954df20b",
+          "mem_7c510606af63",
+          "mem_8249bc7007ae",
+          "kb_ca7ffe2ca25c",
+          "kb_9ac5bd53c55b",
+          "kb_d4195fcca01f"
+        ],
+        "promoted_memory_ids": [],
+        "total_tokens": 838,
+        "total_latency_ms": 8.456,
+        "reasoning_steps": [
+          "identity_agent: score=0.88 (Foreign login from RU/Novosibirsk (home=US); Correlated with 1 prior cross-agent Meko memories; Matched 4 promoted ATO playbook patterns)",
+          "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_05, HeadlessChrome/129.0.6668.70); Meko memory shows prior risk from identity_agent)",
+          "transaction_agent: score=0.00 (Non-transactional event)",
+          "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+        ],
+        "outcome_note": ""
+      },
+      {
+        "trace_id": "tr_7eb155ed9929",
+        "event_id": "baf_atk_06_1",
+        "account_id": "baf_acc_0006",
+        "step": 649,
+        "timestamp": "2026-12-02T12:06:00Z",
+        "action": "BLOCK_AND_CONTAIN",
+        "combined_risk_score": 0.99,
+        "shared_memory_enabled": true,
+        "contributing_agents": [
+          "identity_agent",
+          "device_agent"
+        ],
+        "retrieved_context_ids": [
+          "mem_93ee33f1c4b5",
+          "mem_cd90bb21bd4b",
+          "kb_ca7ffe2ca25c",
+          "kb_d4195fcca01f",
+          "kb_9ac5bd53c55b",
+          "kb_81d8f4fd7ae7"
+        ],
+        "promoted_memory_ids": [],
+        "total_tokens": 882,
+        "total_latency_ms": 8.369,
+        "reasoning_steps": [
+          "identity_agent: score=0.60 (Foreign login from RU/Novosibirsk (home=US); Matched 4 promoted ATO playbook patterns)",
+          "device_agent: score=0.88 (Untrusted device/UA (dev_rogue_06, HeadlessChrome/129.0.6668.70); Meko memory shows prior risk from identity_agent)",
+          "transaction_agent: score=0.00 (Non-transactional event)",
+          "Meko Collective Memory linked prior signals from: device_agent, identity_agent"
+        ],
+        "outcome_note": ""
+      }
+    ]
+  },
+  "without_meko": {
+    "mode_name": "Isolated Baseline (NeurIPS Base.csv Real Data)",
+    "shared_memory_enabled": false,
+    "total_events": 2000,
+    "total_campaigns": 18,
+    "campaigns_caught_before_takeover": 0,
+    "campaigns_missed_or_late": 18,
+    "detection_rate_pct": 0.0,
+    "avg_steps_early": 0.0,
+    "false_positives": 0,
+    "false_positive_rate_pct": 0.0,
+    "memories_saved": 0,
+    "memories_promoted": 0,
+    "total_tokens": 4499670,
+    "avg_tokens_per_event": 2249.84,
+    "avg_latency_ms": 12.312,
+    "campaign_results": [
+      {
+        "campaign_id": "baf_camp_01",
+        "account_id": "baf_acc_0001",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 109,
+        "terminal_step": 115,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "baf_camp_02",
+        "account_id": "baf_acc_0002",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 217,
+        "terminal_step": 223,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "baf_camp_03",
+        "account_id": "baf_acc_0003",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 325,
+        "terminal_step": 331,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "baf_camp_04",
+        "account_id": "baf_acc_0004",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 433,
+        "terminal_step": 439,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "baf_camp_05",
+        "account_id": "baf_acc_0005",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 541,
+        "terminal_step": 547,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "baf_camp_06",
+        "account_id": "baf_acc_0006",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 649,
+        "terminal_step": 655,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "baf_camp_07",
+        "account_id": "baf_acc_0007",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 757,
+        "terminal_step": 763,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "baf_camp_08",
+        "account_id": "baf_acc_0008",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 865,
+        "terminal_step": 871,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "baf_camp_09",
+        "account_id": "baf_acc_0009",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 973,
+        "terminal_step": 979,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "baf_camp_10",
+        "account_id": "baf_acc_0010",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 1081,
+        "terminal_step": 1087,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "baf_camp_11",
+        "account_id": "baf_acc_0011",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 1189,
+        "terminal_step": 1195,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "baf_camp_12",
+        "account_id": "baf_acc_0012",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 1297,
+        "terminal_step": 1303,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "baf_camp_13",
+        "account_id": "baf_acc_0013",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 1405,
+        "terminal_step": 1411,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "baf_camp_14",
+        "account_id": "baf_acc_0014",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 1513,
+        "terminal_step": 1519,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "baf_camp_15",
+        "account_id": "baf_acc_0015",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 1621,
+        "terminal_step": 1627,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "baf_camp_16",
+        "account_id": "baf_acc_0016",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 1729,
+        "terminal_step": 1735,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "baf_camp_17",
+        "account_id": "baf_acc_0017",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 1837,
+        "terminal_step": 1843,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      },
+      {
+        "campaign_id": "baf_camp_18",
+        "account_id": "baf_acc_0018",
+        "attack_pattern": "baf_real_world_ato",
+        "start_step": 1945,
+        "terminal_step": 1951,
+        "detected_step": null,
+        "caught_before_takeover": false,
+        "steps_early": 0,
+        "action_taken": "MISSED",
+        "trace_id": ""
+      }
+    ],
+    "sample_traces": []
+  },
+  "comparison": {
+    "early_catch_lift_campaigns": 18,
+    "detection_rate_delta_pct": 100.0,
+    "token_savings_pct": 60.76,
+    "avg_steps_early_meko": 6.0,
+    "avg_steps_early_baseline": 0.0
+  }
+}
