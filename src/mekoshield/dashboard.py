@@ -14,9 +14,7 @@ from mekoshield.runner import run_ab_benchmark
 
 def serve(report: dict[str, Any], host: str = "0.0.0.0", port: int = 8088) -> None:
     payload = json.dumps(report).encode("utf-8")
-    raw_html = Path(__file__).with_name("dashboard_ui.html").read_text(encoding="utf-8")
-    injected = f"<script>window.__REPORT__ = {json.dumps(report)};</script>\n</body>"
-    rendered_html = raw_html.replace("</body>", injected).encode("utf-8")
+    html_path = Path(__file__).with_name("dashboard_ui.html")
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self) -> None:
@@ -29,7 +27,7 @@ def serve(report: dict[str, Any], host: str = "0.0.0.0", port: int = 8088) -> No
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
                 self.end_headers()
-                self.wfile.write(rendered_html)
+                self.wfile.write(html_path.read_bytes())
 
         def log_message(self, format: str, *args: object) -> None:
             return
