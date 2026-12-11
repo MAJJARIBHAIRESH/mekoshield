@@ -210,7 +210,7 @@ def build_html(report: dict[str, Any]) -> str:
         f'<div class="card"><div class="kpi-label">False Positive Rate</div><div class="kpi-val">{wm["false_positive_rate_pct"]}%</div><div class="kpi-sub">{wm["false_positives"]} benign blocks across {wm["total_events"]} events</div></div>'
         f'<div class="card"><div class="kpi-label">Context Token Savings</div><div class="kpi-val" style="color:var(--good)">{cmp["token_savings_pct"]}%</div><div class="kpi-sub">{wm["avg_tokens_per_event"]} tok/evt vs {wo["avg_tokens_per_event"]} baseline</div></div>'
         f'</div>'
-        f'<div class="card"><h2 style="margin:0 0 12px 0;font-size:16px;">Planted ATO Campaign Detection Comparison</h2>'
+        f'<div class="card"><h2 style="margin:0 0 12px 0;font-size:16px;">Planted ATO Campaign Detection Comparison</h2>{_render_governed_panel()}'
         f'<table><thead><tr><th>Campaign</th><th>Account</th><th>Playbook</th><th>Kill Chain</th><th>Meko Collective Memory</th><th>Isolated Baseline</th></tr></thead>'
         f'<tbody>{"".join(rows)}</tbody></table></div>'
         f'<div class="card"><h2 style="margin:0 0 12px 0;font-size:16px;">Auditable Decision Trace Walkthroughs</h2>{"".join(traces)}</div>'
@@ -294,3 +294,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
