@@ -12,7 +12,7 @@ from mekoshield.config import Settings
 from mekoshield.runner import run_ab_benchmark
 
 
-def serve(report: dict[str, Any], port: int = 8088) -> None:
+def serve(report: dict[str, Any], host: str = "0.0.0.0", port: int = 8088) -> None:
     payload = json.dumps(report).encode("utf-8")
     html_path = Path(__file__).with_name("dashboard_ui.html")
 
@@ -32,13 +32,14 @@ def serve(report: dict[str, Any], port: int = 8088) -> None:
         def log_message(self, format: str, *args: object) -> None:
             return
 
-    server = HTTPServer(("127.0.0.1", port), Handler)
-    print(f"MekoShield SOC Dashboard running at http://127.0.0.1:{port}")
+    server = HTTPServer((host, port), Handler)
+    print(f"MekoShield SOC Dashboard running at http://{host}:{port}")
     server.serve_forever()
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Serve MekoShield SOC Dashboard")
+    parser.add_argument("--host", type=str, default="0.0.0.0")
     parser.add_argument("--port", type=int, default=8088)
     parser.add_argument("--report", type=str, default="artifacts/benchmark_report.json")
     args = parser.parse_args()
@@ -48,7 +49,7 @@ def main() -> None:
         report = json.loads(rp.read_text(encoding="utf-8"))
     else:
         report = run_ab_benchmark(Settings.load(), output_dir=rp.parent)
-    serve(report, port=args.port)
+    serve(report, host=args.host, port=args.port)
 
 
 if __name__ == "__main__":
