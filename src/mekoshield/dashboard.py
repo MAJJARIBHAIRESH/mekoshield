@@ -80,7 +80,7 @@ def build_html(report: dict[str, Any]) -> str:
         f'<div style="color:var(--muted);font-size:13px;margin-top:4px;">Multi-Agent Fraud &amp; Account Takeover Detection on Meko Context Engine</div></div>'
         f'<div style="display:flex;gap:8px;"><span class="badge" style="background:rgba(34,197,94,0.16);color:var(--good);">Datapack: mekoshield-ato-defense</span>'
         f'<span class="badge">ContextCon: Remember Everything</span></div></header>'
-        f'<main><div class="grid">'
+        f'<main><div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;"><div><strong>Dataset Mode:</strong> <span style="color:var(--accent);">Switch between Primary 2,000-Event Benchmark &amp; Real-World NeurIPS Base.csv</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="/?dataset=benchmark" style="background:var(--accent);color:#06101f;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:600;font-size:13px;">Primary Benchmark (2,000 Events)</a><a href="/?dataset=real" style="background:#22c55e;color:#06101f;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:600;font-size:13px;">Real-World NeurIPS Base.csv (2,000 Events)</a></div></div><div class="grid">'
         f'<div class="card"><div class="kpi-label">Early Takeovers Prevented (Meko)</div><div class="kpi-val" style="color:var(--good)">{wm["campaigns_caught_before_takeover"]} / {wm["total_campaigns"]}</div><div class="kpi-sub">{wm["detection_rate_pct"]}% caught before drain (vs {wo["detection_rate_pct"]}% isolated)</div></div>'
         f'<div class="card"><div class="kpi-label">Avg Lead Time</div><div class="kpi-val" style="color:var(--accent)">{wm["avg_steps_early"]} steps</div><div class="kpi-sub">Caught prior to terminal drain event</div></div>'
         f'<div class="card"><div class="kpi-label">False Positive Rate</div><div class="kpi-val">{wm["false_positive_rate_pct"]}%</div><div class="kpi-sub">{wm["false_positives"]} benign blocks across {wm["total_events"]} events</div></div>'
@@ -104,6 +104,12 @@ def serve(report: dict[str, Any], host: str = "0.0.0.0", port: int = 8088) -> No
                 self.send_header("Content-Type", "application/json")
                 self.end_headers()
                 self.wfile.write(payload)
+            elif "dataset=real" in self.path and Path("artifacts/real_data_report.json").exists():
+                real_rep = json.loads(Path("artifacts/real_data_report.json").read_text(encoding="utf-8"))
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(build_html(real_rep).encode("utf-8"))
             else:
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
