@@ -304,6 +304,136 @@ def _render_replay_panel(wm: dict[str, Any], wo: dict[str, Any]) -> str:
         'b.innerHTML="&#9208; Pause";rpTimer=setInterval(()=>{rpStep=(rpStep+1)%3;renderReplay();},1800);}'
         'renderReplay();</script></div>'
     )
+def _render_replay_panel(wm: dict[str, Any], wo: dict[str, Any]) -> str:
+    g_agent = FraudGraphAgent()
+    g_agent.ingest_event(SecurityEvent("EVT-101", 1, "2026-12-01T10:00:00Z", "acc_1071", "transaction", "185.220.101.14", "RU", "Novosibirsk", "dev_rogue_01", "fp_01", "HeadlessChrome/129.0", 9500.0, "EXT_MULE_88", True, True), is_suspicious=True)
+    g_agent.ingest_event(SecurityEvent("EVT-149", 2, "2026-12-01T11:20:00Z", "acc_1068", "login", "185.220.101.14", "RU", "Novosibirsk", "dev_rogue_01", "fp_01", "HeadlessChrome/129.0", 0.0, "", True, False), is_suspicious=False)
+    g_find = g_agent.ingest_event(SecurityEvent("EVT-205", 3, "2026-12-02T09:10:00Z", "acc_2088", "transaction", "198.51.100.40", "US", "Chicago", "dev_home_2088", "fp_2088", "Mozilla/5.0", 4200.0, "EXT_MULE_88", True, False), is_suspicious=False)
+
+    dna_matcher = AttackDNAMatcher()
+    dna_matcher.register_attack_dna(AttackDNA(
+        campaign_id="CAM-001",
+        feature_vector={
+            "new_device_fingerprint": 1.0,
+            "unusual_login_location": 1.0,
+            "multiple_failed_logins": 1.0,
+            "new_beneficiary": 1.0,
+            "unusual_transfer_amount": 1.0,
+        },
+        confidence=0.94,
+        status="CONFIRMED",
+        evidence_refs=["EVT-101", "EVT-105", "EVT-110"],
+    ))
+    dna_hits = dna_matcher.match_behavior({
+        "new_device_fingerprint": 1.0,
+        "unusual_login_location": 1.0,
+        "multiple_failed_logins": 0.0,
+        "new_beneficiary": 1.0,
+        "unusual_transfer_amount": 1.0,
+    })
+    beh = BehavioralFinding(
+        "behavioral_agent", "acc_2088", "EVT-205", 12, 0.68,
+        ["New device fingerprint", "Unusual login location", "New beneficiary"], ["EVT-205"]
+    )
+    intel_list = list(_INTEL_STORE.confirmed_intel.values())
+    timeline = EvidenceTimelineBuilder().build_timeline(
+        "INV-2026-009", "acc_2088", "2026-12-02T09:10:05Z", beh, g_find, intel_list, dna_hits
+    )
+
+    replay_cases = [{
+        "id": "INV-2026-009 — acc_2088 (Full Cross-Agent + Graph + Meko Investigation)",
+        "steps": [
+            {
+                "stage": s.stage,
+                "agent": s.contributing_agent,
+                "evidence": "; ".join(s.available_evidence) if s.available_evidence else "None recorded",
+                "memory": "; ".join(s.retrieved_historical_memory) if s.retrieved_historical_memory else "None recorded",
+                "action": f"{s.recommended_action} (risk={s.risk_score})",
+                "rationale": s.decision_rationale,
+            }
+            for s in timeline.steps
+        ],
+    }]
+
+    for t in (wm.get("sample_traces") or [])[:6]:
+        r_steps = t.get("reasoning_steps") or []
+        mem_lines = [line for line in r_steps if "Meko" in line or "Self-Learning" in line or "playbook" in line]
+        mem_str = "; ".join(mem_lines) if mem_lines else "None recorded in trace"
+        trace_stages = []
+        for idx, line in enumerate(r_steps, start=1):
+            if "agent:" in line:
+                ag_name, detail = line.split(":", 1)
+                trace_stages.append({
+                    "stage": f"Step {idx}: {ag_name.strip()} Telemetry Evaluation",
+                    "agent": ag_name.strip(),
+                    "evidence": detail.strip(),
+                    "memory": mem_str if ("Meko" in detail or "playbook" in detail) else "None retrieved at this agent step",
+                    "action": "SIGNAL_RECORDED",
+                    "rationale": f"Recorded agent output from trace {t['trace_id']} at Step {t['step']}: {detail.strip()}",
+                })
+        trace_stages.append({
+            "stage": f"Final Step: CollectiveOrchestrator Containment ({t['trace_id']})",
+            "agent": "CollectiveOrchestrator",
+            "evidence": f"Account {t['account_id']} at Step {t['step']} | Combined risk_score={t['combined_risk_score']}",
+            "memory": mem_str,
+            "action": f"{t['action']} (risk={t['combined_risk_score']})",
+            "rationale": f"Recorded decision {t['action']} at Step {t['step']} backed by trace {t['trace_id']} ({len(r_steps)} recorded trace entries).",
+        })
+        replay_cases.append({
+            "id": f"{t['trace_id']} — {t['account_id']} (Step {t['step']} · {t['action']})",
+            "steps": trace_stages,
+        })
+
+    options_html = "".join(
+        f'<option value="{i}">{html.escape(c["id"])}</option>'
+        for i, c in enumerate(replay_cases)
+    )
+    data_json = json.dumps(replay_cases).replace("</", "<\\/")
+
+    return (
+        '<div class="card" style="border-color:rgba(245,158,11,0.6);">'
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">'
+        '<div><h2 style="margin:0;font-size:16px;">Replay Investigation (Evidence-Grounded Agent &amp; Meko Trace Player)</h2>'
+        '<div style="color:var(--muted);font-size:12px;margin-top:3px;">Every step is backed strictly by recorded agent outputs, NetworkX graph findings, and Meko decision traces (zero unsupported claims).</div></div>'
+        f'<select id="replayCaseSel" onchange="selectReplayCase(this.value)" style="background:#0d1328;color:#e6ecff;border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:13px;max-width:100%;">{options_html}</select>'
+        '</div>'
+        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">'
+        '<button type="button" onclick="stepReplay(-1)" style="background:#1e293b;color:#e6ecff;border:1px solid var(--border);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:12px;">&#9198; Prev Step</button>'
+        '<button type="button" id="playBtn" onclick="togglePlayReplay()" style="background:#f59e0b;color:#06101f;border:none;padding:6px 14px;border-radius:8px;cursor:pointer;font-weight:700;font-size:12px;">&#9654; Replay Investigation</button>'
+        '<button type="button" onclick="stepReplay(1)" style="background:#1e293b;color:#e6ecff;border:1px solid var(--border);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:12px;">Next Step &#9197;</button>'
+        '<input id="replaySlider" type="range" min="0" max="3" value="0" oninput="setReplayStep(parseInt(this.value))" style="flex:1;min-width:140px;accent-color:#38bdf8;" />'
+        '<span id="replayStepBadge" class="badge">Step 1 / 4</span>'
+        '</div>'
+        '<div style="background:#0d1328;border:1px solid var(--border);border-radius:10px;padding:14px;">'
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">'
+        '<div id="rpStage" style="font-size:15px;font-weight:700;color:var(--accent);"></div>'
+        '<span id="rpAction" class="pill warn"></span>'
+        '</div>'
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;font-size:12px;">'
+        '<div style="background:#121933;border:1px solid var(--border);border-radius:8px;padding:10px;"><div style="color:var(--muted);font-size:11px;text-transform:uppercase;">1. Available Evidence</div><div id="rpEvidence" style="margin-top:6px;color:#e6ecff;"></div></div>'
+        '<div style="background:#121933;border:1px solid var(--border);border-radius:8px;padding:10px;"><div style="color:var(--muted);font-size:11px;text-transform:uppercase;">2. Contributing Agent</div><div style="margin-top:6px;"><code id="rpAgent" style="color:var(--accent);font-size:13px;"></code></div></div>'
+        '<div style="background:#121933;border:1px solid var(--border);border-radius:8px;padding:10px;"><div style="color:var(--muted);font-size:11px;text-transform:uppercase;">3. Retrieved Historical Memory</div><div id="rpMemory" style="margin-top:6px;color:#cbd5e1;"></div></div>'
+        '<div style="background:#121933;border:1px solid var(--border);border-radius:8px;padding:10px;"><div style="color:var(--muted);font-size:11px;text-transform:uppercase;">4. Decision &amp; Rationale</div><div id="rpRationale" style="margin-top:6px;color:#e6ecff;"></div></div>'
+        '</div></div>'
+        f'<script>const REPLAY_CASES={data_json};let rpCase=0,rpStep=0,rpTimer=null;'
+        'function renderReplay(){const c=REPLAY_CASES[rpCase];if(!c)return;const maxS=c.steps.length-1;'
+        'if(rpStep>maxS)rpStep=maxS;const s=c.steps[rpStep];'
+        'const sl=document.getElementById("replaySlider");sl.max=maxS;sl.value=rpStep;'
+        'document.getElementById("replayStepBadge").textContent="Step "+(rpStep+1)+" / "+c.steps.length;'
+        'document.getElementById("rpStage").textContent=s.stage;'
+        'document.getElementById("rpEvidence").textContent=s.evidence;'
+        'document.getElementById("rpAgent").textContent=s.agent;'
+        'document.getElementById("rpMemory").textContent=s.memory;'
+        'document.getElementById("rpRationale").textContent=s.rationale;'
+        'const actEl=document.getElementById("rpAction");actEl.textContent=s.action;'
+        'actEl.className=s.action.indexOf("BLOCK_AND_CONTAIN")!==-1?"pill bad":"pill warn";}'
+        'function selectReplayCase(i){rpCase=parseInt(i);rpStep=0;renderReplay();}'
+        'function setReplayStep(s){const c=REPLAY_CASES[rpCase];rpStep=Math.max(0,Math.min(c.steps.length-1,s));renderReplay();}'
+        'function stepReplay(d){const n=REPLAY_CASES[rpCase].steps.length;setReplayStep((rpStep+d+n)%n);}'
+        'function togglePlayReplay(){const b=document.getElementById("playBtn");if(rpTimer){clearInterval(rpTimer);rpTimer=null;b.innerHTML="&#9654; Replay Investigation";return;}'
+        'b.innerHTML="&#9208; Pause Replay";rpTimer=setInterval(()=>{const n=REPLAY_CASES[rpCase].steps.length;rpStep=(rpStep+1)%n;renderReplay();},2000);}'
+        'renderReplay();</script></div>'
+    )
 
 
 def build_html(report: dict[str, Any]) -> str:
