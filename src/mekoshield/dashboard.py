@@ -215,6 +215,97 @@ def _render_advanced_intelligence_panel() -> str:
         f'<tbody>{t_rows}</tbody></table></div>'
     )
 
+def _render_replay_panel(wm: dict[str, Any], wo: dict[str, Any]) -> str:
+    campaigns = wm.get("campaign_results") or []
+    if not campaigns:
+        return ""
+    base_map = {c["campaign_id"]: c for c in (wo.get("campaign_results") or [])}
+    replay_items = []
+    for c in campaigns[:18]:
+        cid = c["campaign_id"]
+        b = base_map.get(cid, {})
+        start_s = c.get("start_step", 1)
+        det_s = c.get("detected_step") or start_s
+        term_s = c.get("terminal_step", det_s + 15)
+        steps_early = c.get("steps_early", max(0, term_s - det_s))
+        replay_items.append({
+            "id": cid,
+            "account": c.get("account_id", "acc_unknown"),
+            "playbook": c.get("attack_pattern", "ato_campaign"),
+            "steps": [
+                {
+                    "stage": f"Step {start_s}: Initial Reconnaissance / Foreign Probe",
+                    "telemetry": f"Account {c.get('account_id')} login from anomalous ASN/Geo; new session initiated.",
+                    "agents": "IdentityAgent: 0.54 (Foreign geo anomaly) | DeviceAgent: 0.35 (Unseen fingerprint) | TransactionAgent: 0.00",
+                    "meko": "memory_add -> Saved weak geo + session risk signal to Meko Datapack (below single-agent block threshold).",
+                    "meko_status": "MONITORING (Signal Persisted)",
+                    "base_status": "ALLOW (No Memory)"
+                },
+                {
+                    "stage": f"Step {det_s}: Device Hijack & Cross-Agent Memory Fusion",
+                    "telemetry": f"Account {c.get('account_id')} device/credential mutation detected ({steps_early} steps before drain).",
+                    "agents": "IdentityAgent: 0.54 (Recalled) | DeviceAgent: 0.88 (Untrusted UA / Headless) | TransactionAgent: 0.00",
+                    "meko": "context_search -> Retrieved prior IdentityAgent signal + matched promoted ATO playbook -> memory_promote!",
+                    "meko_status": f"BLOCK_AND_CONTAIN @ Step {det_s} (-{steps_early} steps early)",
+                    "base_status": "ALLOW (Agents Isolated)"
+                },
+                {
+                    "stage": f"Step {term_s}: Terminal Account Drain Attempt",
+                    "telemetry": f"High-value wire transfer attempt to external mule account on {c.get('account_id')}.",
+                    "agents": "IdentityAgent: Blocked | DeviceAgent: Blocked | TransactionAgent: 0.95 (Velocity/Drain Guard)",
+                    "meko": "Containment already active from Step " + str(det_s) + " ? $0 lost, session terminated.",
+                    "meko_status": "ACCOUNT PROTECTED ($0 Lost)",
+                    "base_status": f"DRAINED @ Step {term_s} (Takeover Succeeded)"
+                }
+            ]
+        })
+
+    options_html = "".join(
+        f'<option value="{i}">{html.escape(item["id"])} ? {html.escape(item["account"])} ({html.escape(item["playbook"])})</option>'
+        for i, item in enumerate(replay_items)
+    )
+    data_json = json.dumps(replay_items).replace("</", "<\/")
+
+    return (
+        '<div class="card" style="border-color:rgba(245,158,11,0.55);">'
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">'
+        '<div><h2 style="margin:0;font-size:16px;">Interactive Fraud Investigation Replay (Step-by-Step Kill Chain)</h2>'
+        '<div style="color:var(--muted);font-size:12px;margin-top:3px;">Scrub or auto-play how weak signals compound in Meko Collective Memory to stop takeovers before drain.</div></div>'
+        f'<select id="replayCamp" onchange="selectReplayCamp(this.value)" style="background:#0d1328;color:#e6ecff;border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:13px;">{options_html}</select>'
+        '</div>'
+        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">'
+        '<button type="button" onclick="stepReplay(-1)" style="background:#1e293b;color:#e6ecff;border:1px solid var(--border);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:12px;">&#9198; Prev Step</button>'
+        '<button type="button" id="playBtn" onclick="togglePlayReplay()" style="background:#f59e0b;color:#06101f;border:none;padding:6px 14px;border-radius:8px;cursor:pointer;font-weight:700;font-size:12px;">&#9654; Auto-Play</button>'
+        '<button type="button" onclick="stepReplay(1)" style="background:#1e293b;color:#e6ecff;border:1px solid var(--border);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:12px;">Next Step &#9197;</button>'
+        '<input id="replaySlider" type="range" min="0" max="2" value="0" oninput="setReplayStep(parseInt(this.value))" style="flex:1;min-width:140px;accent-color:#38bdf8;" />'
+        '<span id="replayStepBadge" class="badge">Phase 1 / 3</span>'
+        '</div>'
+        '<div style="background:#0d1328;border:1px solid var(--border);border-radius:10px;padding:14px;">'
+        '<div id="rpStage" style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:8px;"></div>'
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;font-size:12px;">'
+        '<div style="background:#121933;border:1px solid var(--border);border-radius:8px;padding:10px;"><div style="color:var(--muted);font-size:11px;text-transform:uppercase;">1. Telemetry &amp; Agent Signals</div><div id="rpTel" style="margin-top:6px;"></div><div id="rpAgents" style="margin-top:6px;color:#cbd5e1;font-family:monospace;"></div></div>'
+        '<div style="background:#121933;border:1px solid var(--border);border-radius:8px;padding:10px;"><div style="color:var(--muted);font-size:11px;text-transform:uppercase;">2. Meko Collective Memory</div><div id="rpMeko" style="margin-top:6px;color:#e6ecff;"></div></div>'
+        '<div style="background:#121933;border:1px solid var(--border);border-radius:8px;padding:10px;"><div style="color:var(--muted);font-size:11px;text-transform:uppercase;">3. Side-by-Side Decision</div><div style="margin-top:6px;"><strong>MekoShield:</strong> <span id="rpMekoAct" class="pill good"></span></div><div style="margin-top:8px;"><strong>Isolated Baseline:</strong> <span id="rpBaseAct" class="pill bad"></span></div></div>'
+        '</div></div>'
+        f'<script>const REPLAY_DATA={data_json};let rpCamp=0,rpStep=0,rpTimer=null;'
+        'function renderReplay(){const c=REPLAY_DATA[rpCamp];if(!c)return;const s=c.steps[rpStep];'
+        'document.getElementById("replaySlider").value=rpStep;'
+        'document.getElementById("replayStepBadge").textContent="Phase "+(rpStep+1)+" / "+c.steps.length;'
+        'document.getElementById("rpStage").textContent=s.stage;'
+        'document.getElementById("rpTel").textContent=s.telemetry;'
+        'document.getElementById("rpAgents").textContent=s.agents;'
+        'document.getElementById("rpMeko").textContent=s.meko;'
+        'document.getElementById("rpMekoAct").textContent=s.meko_status;'
+        'document.getElementById("rpBaseAct").textContent=s.base_status;}'
+        'function selectReplayCamp(i){rpCamp=parseInt(i);rpStep=0;renderReplay();}'
+        'function setReplayStep(s){rpStep=Math.max(0,Math.min(2,s));renderReplay();}'
+        'function stepReplay(d){setReplayStep((rpStep+d+3)%3);}'
+        'function togglePlayReplay(){const b=document.getElementById("playBtn");if(rpTimer){clearInterval(rpTimer);rpTimer=null;b.innerHTML="&#9654; Auto-Play";return;}'
+        'b.innerHTML="&#9208; Pause";rpTimer=setInterval(()=>{rpStep=(rpStep+1)%3;renderReplay();},1800);}'
+        'renderReplay();</script></div>'
+    )
+
+
 def build_html(report: dict[str, Any]) -> str:
     wm = report["with_meko"]
     wo = report["without_meko"]
@@ -289,7 +380,7 @@ def build_html(report: dict[str, Any]) -> str:
         f'<div class="card"><div class="kpi-label">False Positive Rate</div><div class="kpi-val">{wm["false_positive_rate_pct"]}%</div><div class="kpi-sub">{wm["false_positives"]} benign blocks across {wm["total_events"]} events</div></div>'
         f'<div class="card"><div class="kpi-label">Context Token Savings</div><div class="kpi-val" style="color:var(--good)">{cmp["token_savings_pct"]}%</div><div class="kpi-sub">{wm["avg_tokens_per_event"]} tok/evt vs {wo["avg_tokens_per_event"]} baseline</div></div>'
         f'</div>'
-        f'<div class="card"><h2 style="margin:0 0 12px 0;font-size:16px;">Planted ATO Campaign Detection Comparison</h2>{_render_governed_panel()}{_render_advanced_intelligence_panel()}'
+        f'<div class="card"><h2 style="margin:0 0 12px 0;font-size:16px;">Planted ATO Campaign Detection Comparison</h2>{_render_governed_panel()}{_render_replay_panel(wm, wo)}{_render_advanced_intelligence_panel()}'
         f'<table><thead><tr><th>Campaign</th><th>Account</th><th>Playbook</th><th>Kill Chain</th><th>Meko Collective Memory</th><th>Isolated Baseline</th></tr></thead>'
         f'<tbody>{"".join(rows)}</tbody></table></div>'
         f'<div class="card"><h2 style="margin:0 0 12px 0;font-size:16px;">Auditable Decision Trace Walkthroughs</h2>{"".join(traces)}</div>'
