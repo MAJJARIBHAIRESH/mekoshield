@@ -244,7 +244,7 @@ class GovernedIntelStore:
                 matches.append(intel)
         return matches
 
-        def evaluate_day2_event(
+    def evaluate_day2_event(
         self,
         account_id: str,
         device_id: str,
