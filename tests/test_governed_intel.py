@@ -16,7 +16,7 @@ class TestGovernedIntel(unittest.TestCase):
             confidence=0.92,
             evidence_refs=["tr_day1_001", "evt_45"],
         )
-        self.assertEqual(obs.status, "blocked_pending_review")
+        self.assertEqual(obs.status, "UNVERIFIED")
         self.assertEqual(len(store.confirmed_intel), 0)
 
         # Before analyst verification: Account B on Day 2 is NOT blocked by unverified observation
@@ -25,7 +25,7 @@ class TestGovernedIntel(unittest.TestCase):
 
         # Analyst verifies fraud -> promotes to confirmed_intel
         intel = store.verify_and_promote(obs.memory_id, analyst_confirmed=True, ttl_days=30)
-        self.assertEqual(intel.status, "confirmed_fraud")
+        self.assertEqual(intel.status, "CONFIRMED")
         self.assertEqual(len(store.confirmed_intel), 1)
 
         # Day 2: Same device appears on Account B -> retrieves Day 1 intel and blocks immediately

@@ -116,7 +116,7 @@ class EvidenceTimelineBuilder:
         intel_boost = 0.0
 
         for m in intel_list:
-            if m.status == "confirmed_fraud":
+            if m.status in {"CONFIRMED", "confirmed_fraud"}:
                 mem_refs.append(
                     f"{m.memory_id} [datapack={m.datapack}, status={m.status}, "
                     f"conf={m.confidence:.2f}, evidence={','.join(m.evidence_refs)}]"
